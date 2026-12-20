@@ -1,0 +1,16 @@
+Exact verification of the n = 2 non-separability certificate (verify_cert_n2.py, Python integers only; certificate = cert_n2.npz,
+produced by cert_neg_n2.py with Clarabel, rounding grid 2^20; search status 'optimal').
+Block: G_B = (1 (x) B)^T G_2 (1 (x) B), B = integer orbit-sum basis of Sym^2(C^3) (6 columns); 18 * G_1 is an integer matrix.
+
+<W,G_B> * 18 * grid = -73235472 negative: True
+M positive definite (exact): True (checked up to order 63 )
+CERTIFICATE VALID
+
+Meaning: M = Us^T [ W (x) I - X - Y^{T_B'} - Z + Z^{T_A} ] Us (63 x 63, Us = I_3 (x) integer basis of the swap-symmetric subspace of C^6 (x) C^6)
+is positive definite in exact integer arithmetic (Bareiss fraction-free elimination, all pivots > 0), X = L_X L_X^T and Y = L_Y L_Y^T are PSD by
+construction, Z is an arbitrary symmetric integer matrix, and <W,G_B> < 0.  If G_B were in SEP_R, a decomposition sum lambda lambda^T (x) phi phi^T
+(|phi| = 1) gives rho = sum lambda lambda^T (x) phi phi^T (x) phi phi^T >= 0, swap-symmetric, with T_B' rho = rho >= 0, T_A rho = rho, Tr_B' rho = G_B, and then
+<W,G_B> = <W (x) I, rho> >= <X,rho> + <Y,T_B' rho> + <Z - Z^{T_A}, rho> >= 0, a contradiction.  Hence G_B not in SEP_R, hence G_2 not in SEP_R
+(G_B is a compression of G_2 by an injective map of the form I (x) B, which maps SEP_R into SEP_R).
+Evidence class: [VERIFIED-tool], exact integer arithmetic; first-principles correctness of the certificate logic has been argued above and
+reviewed only by the same model family (no human expert).

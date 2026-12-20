@@ -1,0 +1,12 @@
+nu=[1. 0. 0.] eig of (nu^T (x) I)G_1(nu (x) I) = [0.       0.333333 0.833333]
+nu=[-0.7071  0.7071  0.    ] eig of (nu^T (x) I)G_1(nu (x) I) = [0.       0.345492 0.904508]
+nu=[ 0.  0. -1.] eig of (nu^T (x) I)G_1(nu (x) I) = [0.       0.333333 0.833333]
+nu=[ 0.     -0.7071  0.7071] eig of (nu^T (x) I)G_1(nu (x) I) = [0.       0.345492 0.904508]
+nu=[-0.5774 -0.5774 -0.5774] eig of (nu^T (x) I)G_1(nu (x) I) = [0.       0.5      0.833333]
+nu=[ 0.6667 -0.3333  0.6667] eig of (nu^T (x) I)G_1(nu (x) I) = [0.       0.277778 0.5     ]
+n=1 dimV=3 rank(H)=4 nullity=5 rank{k_1..k_6}=5 |ks - P_ker ks|=2.5e-15 dim span(admissible products)=0 (sv 0.00e+00 | 0.00e+00) deficit=4 rank(z_k^n)=3
+n=2 dimV=6 rank(H)=12 nullity=6 rank{k_1..k_6}=6 |ks - P_ker ks|=2.7e-15 dim span(admissible products)=12 (sv 1.16e+00 | 5.70e-16) deficit=0 rank(z_k^n)=6
+n=3 dimV=10 rank(H)=24 nullity=6 rank{k_1..k_6}=6 |ks - P_ker ks|=3.7e-15 dim span(admissible products)=24 (sv 1.41e+00 | 1.47e-15) deficit=0 rank(z_k^n)=6
+n=4 dimV=15 rank(H)=39 nullity=6 rank{k_1..k_6}=6 |ks - P_ker ks|=6.5e-15 dim span(admissible products)=39 (sv 1.52e+00 | 1.31e-15) deficit=0 rank(z_k^n)=6
+n=5 dimV=21 rank(H)=57 nullity=6 rank{k_1..k_6}=6 |ks - P_ker ks|=5.6e-15 dim span(admissible products)=57 (sv 1.60e+00 | 1.45e-15) deficit=0 rank(z_k^n)=6
+n=6 dimV=28 rank(H)=78 nullity=6 rank{k_1..k_6}=6 |ks - P_ker ks|=5.8e-15 dim span(admissible products)=78 (sv 1.65e+00 | 1.44e-15) deficit=0 rank(z_k^n)=6

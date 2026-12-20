@@ -1,0 +1,13 @@
+11_INFORMATION_LOSS\compute_loss.py:169: UserWarning: Constraint #0 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  prob = cp.Problem(cp.Maximize(cp.sum(cp.multiply(R, Z))), cons)
+11_INFORMATION_LOSS\compute_loss.py:170: UserWarning: Constraint #0 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  prob.solve(solver=cp.CLARABEL, tol_gap_abs=1e-10, tol_gap_rel=1e-10, tol_feas=1e-10)
+11_INFORMATION_LOSS\compute_loss.py:170: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  prob.solve(solver=cp.CLARABEL, tol_gap_abs=1e-10, tol_gap_rel=1e-10, tol_feas=1e-10)
+qfi_inverse sym level-3 upper 1.9948270650 {'status': 'optimal_inaccurate', 'residual': 2.5562295246852055e-08} (5s)
+  after 40 starts: 1.9948265616 (64s)
+REFINED qfi_inverse n=2: {"trace": 3.0000000000000013, "phi_low": 2.994826561623009, "phi_up": 2.9948270649513016, "loss_low": 0.0017243116828998817, "loss_up": 0.0017244794589973411, "width": 1.677760974594377e-07, "solver": {"status": "optimal_inaccurate", "residual": 2.5562295246852055e-08}, "povm": {"outcomes": 172, "direct": 2.9948265616230065, "diff": -2.6645352591003757e-15, "completeness": 2.7755575615628914e-15}, "A1": true, "A2": true, "A3": true}
+identity sym level-3 upper 1.7741969122 {'status': 'optimal_inaccurate', 'residual': 3.772373835459704e-08} (5s)
+  after 40 starts: 1.7741855482 (44s)
+REFINED identity n=2: {"trace": 2.666666666666666, "phi_low": 2.6630744370841692, "phi_up": 2.6630858011090046, "loss_low": 0.001342824584123048, "loss_up": 0.001347086093436367, "width": 4.261509313263635e-06, "solver": {"status": "optimal_inaccurate", "residual": 3.772373835459704e-08}, "povm": {"outcomes": 172, "direct": 2.663074437084169, "diff": -4.440892098500626e-16, "completeness": 3.2230122552779195e-15}, "A1": true, "A2": true, "A3": true}
+DONE

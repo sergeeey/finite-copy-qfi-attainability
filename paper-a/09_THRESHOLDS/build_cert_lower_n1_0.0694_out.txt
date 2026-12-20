@@ -1,0 +1,2 @@
+n1 eps=347/5000 (0.069400): SDP status optimal, min <W,H>/|H| = 3.2363e-02
+no certificate at this eps

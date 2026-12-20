@@ -1,0 +1,27 @@
+Output of checks/dd_check.py (revision with asserts and exact realignment), run 2026-12-12 with python 3.13.2, sympy 1.14.0, numpy 2.3.4 (scipy 1.16.3 for r3_search.py), conda base, python -I. Verbatim copy.
+
+=== Part A: compression identity (exact) ===
+r=2 n=2: identity holds for all 2 slots; H(u) nonzero (negative control) OK
+r=2 n=3: identity holds for all 3 slots; H(u) nonzero (negative control) OK
+r=3 n=2: identity holds for all 2 slots; H(u) nonzero (negative control) OK
+r=3 n=3: identity holds for all 3 slots; H(u) nonzero (negative control) OK
+=== Part B: Conlon E.5, flagged ===
+H from B_i equals Eq. (249) exactly
+symmetric blocks T_ij = T_ji: True
+det(B(mu)B(mu)^T) = (288*m0**6 - 906*m0**4*m1**2 + 1356*m0**4*m2**2 + 1356*m0**2*m1**4 + 6067*m0**2*m1**2*m2**2 - 906*m0**2*m2**4 + 288*m1**6 - 906*m1**4*m2**2 + 1356*m1**2*m2**4 + 288*m2**6)/216
+float cross-check, realignment singular values: [4.166667 2.       2.       2.       1.964971 1.964971 0.       0.
+ 0.      ]
+exact realignment singular values: [25/6, 2, 2, 2, sqrt(139)/6, sqrt(139)/6, 0, 0, 0]
+exact ||R||_1 - tr H = -7/3 + sqrt(139)/3 > 0: True
+flagged E.5, n=2: W_e4^dag G_n W_e4 = H (+ zero on e4) for every slot
+flagged E.5, n=3: W_e4^dag G_n W_e4 = H (+ zero on e4) for every slot
+=== Part C: proper-subfamily example ===
+dimension of {D : D^T A_j symmetric} = 12 ; contains A_0, A_1, A_2
+chosen D (rows of R^{7x3}): [[0, 0, 0], [0, 0, 0], [1, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0]]
+symmetric blocks: True  Hermitian blocks: True
+common annihilated support vectors (nullspace dim): 0
+C e4 = [0, 0, 0, 0, 0, 0, 0, 1]
+cross Gram C^T A_j nonzero: [False, True, False]
+solutions for a splitting combination: []
+A_j e4 = 0 for j<3: True
+DONE

@@ -1,0 +1,17 @@
+chart mu0=1, v0=1: zero-dimensional True, standard monomials 3, rational solutions 3, all sympy solutions 3, chart ok True
+chart mu0=1, v1=1: zero-dimensional True, standard monomials 3, rational solutions 3, all sympy solutions 3, chart ok True
+chart mu0=1, v2=1: zero-dimensional True, standard monomials 3, rational solutions 3, all sympy solutions 3, chart ok True
+chart mu1=1, v0=1: zero-dimensional True, standard monomials 3, rational solutions 3, all sympy solutions 3, chart ok True
+chart mu1=1, v1=1: zero-dimensional True, standard monomials 2, rational solutions 2, all sympy solutions 2, chart ok True
+chart mu1=1, v2=1: zero-dimensional True, standard monomials 3, rational solutions 3, all sympy solutions 3, chart ok True
+chart mu2=1, v0=1: zero-dimensional True, standard monomials 3, rational solutions 3, all sympy solutions 3, chart ok True
+chart mu2=1, v1=1: zero-dimensional True, standard monomials 3, rational solutions 3, all sympy solutions 3, chart ok True
+chart mu2=1, v2=1: zero-dimensional True, standard monomials 3, rational solutions 3, all sympy solutions 3, chart ok True
+distinct points over all charts: 6
+  mu = (0, 0, 1)  v = (0, 1, -1)
+  mu = (0, 1, -1)  v = (1, 0, 0)
+  mu = (1, -1, 0)  v = (0, 0, 1)
+  mu = (1, -1/2, 1)  v = (1, -1/2, 1)
+  mu = (1, 0, 0)  v = (1, -1, 0)
+  mu = (1, 1, 1)  v = (1, 1, 1)
+RESULT: EXACTLY SIX, ALL RATIONAL, MULTIPLICITY ONE

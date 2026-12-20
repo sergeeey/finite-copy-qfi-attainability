@@ -1,0 +1,23 @@
+terms: 2298; reconstruction residual max|sum - G_3| = 1.021e-14
+max|L L^+ - G_3| = 2.442e-15
+rank L = 75, dim ker L = 33; range residual = 4.163e-16
+kappa = 2.828427; min eig R = 5.000e-01
+outcomes: 4631; completeness residual max|sum E - I| = 2.220e-15
+
+Q = I/3: F^Q eigenvalues [0.257095 0.5      0.576238]; max|F^Q - Re Tr(Q T)| = 1.31e-13
+  t = 0: total probability 1.000000000000; rel. error |F^C - 3F^Q| = 1.102e-11; min eig(3F^Q - F^C) = -2.53e-11
+  t = 0.01: total probability 1.000000000000; rel. error |F^C - 3F^Q| = 2.044e-05; min eig(3F^Q - F^C) = 8.14e-06
+  t = 0.001: total probability 1.000000000000; rel. error |F^C - 3F^Q| = 2.044e-07; min eig(3F^Q - F^C) = 8.14e-08
+  t = 0.0001: total probability 1.000000000000; rel. error |F^C - 3F^Q| = 2.042e-09; min eig(3F^Q - F^C) = 8.00e-10
+  control random projective: rel. gap = 9.813e-01
+  control merged +x/-x: rel. gap = 1.000e+00
+
+Q random: F^Q eigenvalues [0.213217 0.603967 0.651965]; max|F^Q - Re Tr(Q T)| = 8.00e-11
+  t = 0: total probability 1.000000000000; rel. error |F^C - 3F^Q| = 2.664e-12; min eig(3F^Q - F^C) = -6.34e-12
+  t = 0.01: total probability 1.000000000000; rel. error |F^C - 3F^Q| = 1.596e-05; min eig(3F^Q - F^C) = 4.46e-06
+  t = 0.001: total probability 1.000000000000; rel. error |F^C - 3F^Q| = 1.596e-07; min eig(3F^Q - F^C) = 4.46e-08
+  t = 0.0001: total probability 1.000000000000; rel. error |F^C - 3F^Q| = 1.593e-09; min eig(3F^Q - F^C) = 4.44e-10
+  control random projective: rel. gap = 9.026e-01
+  control merged +x/-x: rel. gap = 1.000e+00
+
+summary: reconstruction 1.0e-14, range 4.2e-16, completeness 2.2e-15, min eig R 5.0e-01

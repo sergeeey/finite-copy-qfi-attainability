@@ -1,0 +1,4 @@
+block (3, 0, 0): dimension d=10 (Weyl dim 10), G_B is 30x30 integer; symmetric: True
+span(B) invariant under all E_ab (rank [B | E_ab B] = 10): True; Casimir C B = 15 B exactly: True
+terms: 164; negative weights: 0; exact identity G_B == sum w v v^T: True
+VALID

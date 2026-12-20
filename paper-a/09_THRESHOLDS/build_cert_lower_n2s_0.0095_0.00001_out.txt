@@ -1,0 +1,4 @@
+n2s eps=19/2000 (0.009500) margin=1e-05: SDP status optimal
+n2s: <W,H(T)>*den*grid = -7.4164e+10 (negative: True), M symmetric=True, M positive definite (exact)=False, order 28/63 | not separable for eps = 19/2000 = 0.009500
+n2s: LOWER CERTIFICATE INVALID
+n2s: saved 09_THRESHOLDS\cert_lower_n2s.json; exact verification INVALID

@@ -1,0 +1,17 @@
+  C9 separable control: status optimal/optimal_inaccurate, c0 808.999999695550, c 809.000008014860, delta_rel 1e-09, Tr(G H^-1) 0.999999990550, bound 809.000001178762
+C9: truth 809.0  bound 809.000001179  valid True  excess 1.46e-09
+  identity n=1: status optimal/optimal_inaccurate, c0 1.288161833810, c 1.288161849313, delta_rel 1e-09, Tr(G H^-1) 0.999999989452, bound 1.288161837014
+identity n=1: trace 1.333333333333  Phi_up 1.288161837014  loss >= 0.033878622
+  identity n=2 sym: status optimal_inaccurate/optimal_inaccurate, c0 1.774195894715, c 1.774195920179, delta_rel 1e-08, Tr(G H^-1) 0.999999981451, bound 1.774195905012
+identity n=2: trace 2.666666666667  Phi_up 2.663084793901  loss >= 0.001343202
+  qfi_inverse n=1: status optimal/optimal_inaccurate, c0 2.858579384780, c 2.858579427975, delta_rel 1e-08, Tr(G H^-1) 0.999999985319, bound 2.858579414595
+qfi_inverse n=1: trace 3.000000000000  Phi_up 2.858579414595  loss >= 0.047140195
+  qfi_inverse n=2 sym: status optimal_inaccurate/optimal_inaccurate, c0 1.994826613517, c 1.994826670069, delta_rel 1e-08, Tr(G H^-1) 0.999999974012, bound 1.994826638176
+qfi_inverse n=2: trace 3.000000000000  Phi_up 2.994826638176  loss >= 0.001724454
+DONE
+
+STDERR:
+11_INFORMATION_LOSS\certify_upper_exact.py:223: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  prob.solve(**SOLVER)
+11_INFORMATION_LOSS\certify_upper_exact.py:213: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  prob.solve(**SOLVER)

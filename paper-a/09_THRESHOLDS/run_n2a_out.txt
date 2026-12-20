@@ -1,0 +1,5 @@
+n2a: n=2 Casimir=4.0 dB=3 D=9 trace=8.000000 minEig=7.409e-02
+n2a round 0: cols=108 t=1.73012754 eps=t/n later; rel slack=0.000e+00 min pricing=-1.26e+00 new=40 0s
+n2a round 10: cols=508 t=0.10468092 eps=t/n later; rel slack=0.000e+00 min pricing=-1.30e-01 new=40 2s
+n2a round 19: cols=868 t=0.00000000 eps=t/n later; rel slack=0.000e+00 min pricing=0.00e+00 new=0 4s
+RESULT n2a: {'t': 0.0, 'rel_slack': np.float64(0.0), 'cols': 868, 'obj': 0.0, 'rounds': 20, 'max_abs_matrix_residual': 4.5483283805936026e-11, 'min_c': 0.0, 'eps_U': 0.0, 'n': 2, 'trace': 8.000000000000002}  (4s)

@@ -1,0 +1,3 @@
+n1: genuine residual zero: True | (a) perturbed weight rejected: True | (b) 1% smaller T rejected: True (residual 1.25e-02) | (c) negative weight detected: True
+n2s: genuine residual zero: True | (a) perturbed weight rejected: True | (b) 1% smaller T rejected: True (residual 7.75e-03) | (c) negative weight detected: True
+n2a: genuine residual zero: True | (a) perturbed weight rejected: True | (b) 1% smaller T rejected: True (residual 7.75e-03) | (c) negative weight detected: True

@@ -1,0 +1,9 @@
+grid = 1048576
+<W, 18 G_B>  (scaled by grid) = -73235472  negative: True
+q = <W, I (x) B^T B> (scaled by grid) = 244429878
+eps_num* = -ip0 / (n q) = 6102956/40738313 = 0.14980875619469072
+eps*     = eps_num*/18  = 3051478/366644817 = 0.008322708677482818
+(<W, G_B^eps> < 0 exactly for 0 <= eps < eps*; W is a valid witness independently of eps.)
+eps_num = 0 (eps = 0): <W, G_B^eps> * grid = -73235472; negative = True; below threshold = True
+Summary: n_min(eps) = 3 for 0 <= eps < eps*  (n=3 positive for all eps >= 0 by (1); n=2 negative for eps < eps* by (2); n=1 is excluded because
+         attainability is an up-set in n (Lemma 10), so non-attainability at n=2 implies non-attainability at n=1).

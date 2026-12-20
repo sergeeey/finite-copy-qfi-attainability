@@ -1,0 +1,5 @@
+block (1, 1, 1): dimension d=1 (Weyl dim 1), G_B is 3x3 integer; symmetric: True
+span(B) invariant under all E_ab (rank [B | E_ab B] = 1): True; Casimir C B = 3 B exactly: True
+G_B = [[126, 18, -36], [18, 180, 18], [-36, 18, 126]]
+all principal minors >= 0 (exact): True
+VALID

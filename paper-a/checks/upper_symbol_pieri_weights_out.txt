@@ -1,0 +1,5 @@
+r=2: moments m=0,1 of p ok: True; Lemma-6 reduction identity holds for all l: True
+r=3: moments m=0,1 of p ok: True; Lemma-6 reduction identity holds for all l: True
+r=4: moments m=0,1 of p ok: True; Lemma-6 reduction identity holds for all l: True
+r=5: moments m=0,1 of p ok: True; Lemma-6 reduction identity holds for all l: True
+r=6: moments m=0,1 of p ok: True; Lemma-6 reduction identity holds for all l: True

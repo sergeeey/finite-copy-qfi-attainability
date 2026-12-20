@@ -1,0 +1,45 @@
+n1: n=1 Casimir=3.0 dB=3 D=9 trace=4.000000 minEig=-9.203e-17
+n1 round 0: cols=108 t=0.59141610 eps=t/n later; rel slack=0.000e+00 min pricing=-3.44e-01 new=6 0s
+n1 round 10: cols=168 t=0.19250575 eps=t/n later; rel slack=0.000e+00 min pricing=-8.43e-02 new=6 1s
+n1 round 20: cols=228 t=0.15003952 eps=t/n later; rel slack=0.000e+00 min pricing=-7.49e-02 new=6 2s
+n1 round 30: cols=288 t=0.11793590 eps=t/n later; rel slack=0.000e+00 min pricing=-4.52e-02 new=6 3s
+n1 round 40: cols=348 t=0.09896821 eps=t/n later; rel slack=0.000e+00 min pricing=-2.79e-02 new=6 4s
+n1 round 50: cols=408 t=0.09245884 eps=t/n later; rel slack=0.000e+00 min pricing=-1.44e-02 new=6 5s
+n1 round 60: cols=468 t=0.08475666 eps=t/n later; rel slack=0.000e+00 min pricing=-9.18e-03 new=6 7s
+n1 round 70: cols=528 t=0.08071361 eps=t/n later; rel slack=0.000e+00 min pricing=-5.33e-03 new=6 8s
+n1 round 80: cols=588 t=0.07656275 eps=t/n later; rel slack=0.000e+00 min pricing=-4.35e-03 new=6 9s
+n1 round 90: cols=648 t=0.07496119 eps=t/n later; rel slack=0.000e+00 min pricing=-3.00e-03 new=6 11s
+n1 round 100: cols=708 t=0.07267066 eps=t/n later; rel slack=0.000e+00 min pricing=-1.98e-03 new=6 12s
+n1 round 110: cols=768 t=0.07133066 eps=t/n later; rel slack=0.000e+00 min pricing=-1.07e-03 new=6 13s
+n1 round 120: cols=828 t=0.07070573 eps=t/n later; rel slack=0.000e+00 min pricing=-8.47e-04 new=6 14s
+n1 round 130: cols=888 t=0.07019397 eps=t/n later; rel slack=0.000e+00 min pricing=-3.38e-04 new=6 15s
+n1 round 140: cols=948 t=0.06999474 eps=t/n later; rel slack=0.000e+00 min pricing=-1.95e-04 new=6 16s
+n1 round 150: cols=1008 t=0.06977188 eps=t/n later; rel slack=0.000e+00 min pricing=-2.27e-04 new=6 17s
+n1 round 160: cols=1068 t=0.06967071 eps=t/n later; rel slack=0.000e+00 min pricing=-1.33e-04 new=6 18s
+n1 round 170: cols=1128 t=0.06959426 eps=t/n later; rel slack=0.000e+00 min pricing=-5.03e-05 new=6 19s
+n1 round 180: cols=1188 t=0.06953335 eps=t/n later; rel slack=0.000e+00 min pricing=-3.53e-05 new=6 20s
+n1 round 190: cols=1248 t=0.06950867 eps=t/n later; rel slack=0.000e+00 min pricing=-2.18e-05 new=6 21s
+n1 round 200: cols=1308 t=0.06949446 eps=t/n later; rel slack=0.000e+00 min pricing=-1.46e-05 new=6 24s
+n1 round 210: cols=1368 t=0.06948748 eps=t/n later; rel slack=0.000e+00 min pricing=-1.30e-05 new=6 27s
+n1 round 220: cols=1428 t=0.06948477 eps=t/n later; rel slack=0.000e+00 min pricing=-4.45e-06 new=6 31s
+n1 round 230: cols=1488 t=0.06948116 eps=t/n later; rel slack=0.000e+00 min pricing=-5.17e-06 new=6 34s
+n1 round 240: cols=1548 t=0.06947899 eps=t/n later; rel slack=0.000e+00 min pricing=-1.92e-06 new=6 37s
+n1 round 250: cols=1608 t=0.06947787 eps=t/n later; rel slack=0.000e+00 min pricing=-1.37e-06 new=6 40s
+n1 round 260: cols=1668 t=0.06947695 eps=t/n later; rel slack=0.000e+00 min pricing=-6.81e-07 new=6 42s
+n1 round 270: cols=1728 t=0.06947665 eps=t/n later; rel slack=0.000e+00 min pricing=-3.71e-07 new=6 44s
+n1 round 280: cols=1788 t=0.06947630 eps=t/n later; rel slack=0.000e+00 min pricing=-1.80e-07 new=6 46s
+n1 round 290: cols=1848 t=0.06947614 eps=t/n later; rel slack=0.000e+00 min pricing=-1.42e-07 new=6 48s
+n1 round 300: cols=1908 t=0.06947602 eps=t/n later; rel slack=0.000e+00 min pricing=-6.54e-08 new=6 50s
+n1 round 310: cols=1968 t=0.06947596 eps=t/n later; rel slack=0.000e+00 min pricing=-4.68e-08 new=6 52s
+n1 round 320: cols=2028 t=0.06947592 eps=t/n later; rel slack=0.000e+00 min pricing=-3.23e-08 new=6 55s
+n1 round 330: cols=2088 t=0.06947590 eps=t/n later; rel slack=0.000e+00 min pricing=-1.62e-08 new=6 57s
+n1 round 340: cols=2148 t=0.06947588 eps=t/n later; rel slack=0.000e+00 min pricing=-9.97e-09 new=6 59s
+n1 round 350: cols=2208 t=0.06947588 eps=t/n later; rel slack=0.000e+00 min pricing=-6.05e-09 new=6 60s
+n1 round 360: cols=2268 t=0.06947587 eps=t/n later; rel slack=0.000e+00 min pricing=-3.19e-09 new=6 62s
+n1 round 370: cols=2328 t=0.06947587 eps=t/n later; rel slack=0.000e+00 min pricing=-3.39e-09 new=6 64s
+n1 round 380: cols=2388 t=0.06947587 eps=t/n later; rel slack=0.000e+00 min pricing=-3.12e-09 new=6 66s
+n1 round 390: cols=2448 t=0.06947587 eps=t/n later; rel slack=0.000e+00 min pricing=-2.26e-09 new=6 68s
+n1 round 400: cols=2508 t=0.06947587 eps=t/n later; rel slack=0.000e+00 min pricing=-1.58e-09 new=6 70s
+n1 round 410: cols=2566 t=0.06947587 eps=t/n later; rel slack=0.000e+00 min pricing=-2.34e-09 new=6 72s
+n1: stalled objective, stop at round 416
+RESULT n1: {'t': 0.06947586661485096, 'rel_slack': np.float64(0.0), 'cols': 2602, 'obj': 0.06947586661485096, 'rounds': 417, 'max_abs_matrix_residual': 6.661338147750939e-16, 'min_c': 0.0, 'eps_U': 0.06947586661485096, 'n': 1, 'trace': 4.000000000000002}  (73s)

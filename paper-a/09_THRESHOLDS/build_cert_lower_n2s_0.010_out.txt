@@ -1,0 +1,2 @@
+n2s eps=1/100 (0.010000) margin=0.001: SDP status infeasible
+no certificate at this eps / margin

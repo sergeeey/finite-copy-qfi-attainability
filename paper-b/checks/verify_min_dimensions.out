@@ -1,0 +1,5 @@
+dimension of the space of symmetric-block operators with range in span(V): 1
+leading principal minors of M: [4, 12, 32, 16, 8]
+rank of G: 5 (> 1), G has symmetric blocks, G = V M V^dagger with M > 0
+hence every summand of a SEP_R decomposition of G is a multiple of G: G is not in SEP_R
+control (range spanned by 5 real product vectors): solution space dimension 5

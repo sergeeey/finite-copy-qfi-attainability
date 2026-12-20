@@ -1,0 +1,18 @@
+  C11 sector path: status optimal/optimal_inaccurate, c0 6353.250001365709, c 6353.250189793224, delta_rel 1e-08, Tr(G H^-1) 0.999999978848, bound 6353.250118939589
+certificate_valid True
+basis_ok True
+builder_and_verifier_compression_agree True
+anti_trace_equals_truth True
+sym_bound_not_below_truth True
+sym_relative_excess 1.872106226091993e-08
+total_relative_excess 1.5279027401784258e-08
+truth_sym 6353.25
+truth_anti 1431.25
+bound_sym 6353.250118939589
+anti_trace 1431.25
+pass True
+C11 PASS
+
+STDERR:
+11_INFORMATION_LOSS\certify_upper_exact.py:223: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  prob.solve(**SOLVER)

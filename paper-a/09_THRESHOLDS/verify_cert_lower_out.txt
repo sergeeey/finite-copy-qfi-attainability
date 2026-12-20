@@ -1,0 +1,4 @@
+n1: <W,H(T)>*den*grid = -2.0229e+10 (negative: True), M symmetric=True, M positive definite (exact)=True, order 18/18 | slope>0: True | not separable for every 0 <= eps < eps0 = 0.06947496 (exact rational eps0 = 2959000247/42590885112)
+n1: LOWER CERTIFICATE VALID
+n2s: <W,H(T)>*den*grid = -7.7766e+16 (negative: True), M symmetric=True, M positive definite (exact)=True, order 63/63 | slope>0: True | not separable for every 0 <= eps < eps0 = 0.00984476 (exact rational eps0 = 2220668887413767/225568709541813294)
+n2s: LOWER CERTIFICATE VALID

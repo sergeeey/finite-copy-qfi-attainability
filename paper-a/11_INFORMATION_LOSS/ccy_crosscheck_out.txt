@@ -1,0 +1,23 @@
+Tiles: {'max_abs_block_antisymmetry_integer': 0, 'commutator_support_block_zero': True, 'bound13_every_p': 3.0, 'bound11_every_p': 3.0, 'gill_massar_d_minus_1': 6, 'zhu_hayashi_p2': 9.0}
+model  0: POVM 2.277333970  seesaw 2.277333970  b11 2.973476  b13 2.757374  margin +0.480040  complete True  agree True  within True
+model  1: POVM 2.474266399  seesaw 2.474266399  b11 2.964709  b13 2.816136  margin +0.341870  complete True  agree True  within True
+model  2: POVM 2.531982294  seesaw 2.531982294  b11 2.983170  b13 2.816020  margin +0.284038  complete True  agree True  within True
+model  3: POVM 2.571019572  seesaw 2.571019572  b11 2.932652  b13 2.840482  margin +0.269463  complete True  agree True  within True
+model  4: POVM 2.226790328  seesaw 2.226790328  b11 2.970454  b13 2.748231  margin +0.521440  complete True  agree True  within True
+model  5: POVM 2.352058388  seesaw 2.352058388  b11 2.986593  b13 2.799455  margin +0.447397  complete True  agree True  within True
+model  6: POVM 2.521483434  seesaw 2.521483434  b11 2.987754  b13 2.861049  margin +0.339565  complete True  agree True  within True
+model  7: POVM 2.367439655  seesaw 2.367439655  b11 2.980042  b13 2.776821  margin +0.409381  complete True  agree True  within True
+model  8: POVM 2.370322223  seesaw 2.370322223  b11 2.988896  b13 2.779367  margin +0.409045  complete True  agree True  within True
+model  9: POVM 2.419075540  seesaw 2.419075540  b11 2.988065  b13 2.832454  margin +0.413379  complete True  agree True  within True
+model 10: POVM 2.301163456  seesaw 2.301163456  b11 2.900498  b13 2.722109  margin +0.420946  complete True  agree True  within True
+model 11: POVM 2.236348587  seesaw 2.236348587  b11 2.911968  b13 2.745412  margin +0.509064  complete True  agree True  within True
+model 12: POVM 2.285533216  seesaw 2.285533216  b11 2.923207  b13 2.745627  margin +0.460093  complete True  agree True  within True
+model 13: POVM 2.400975068  seesaw 2.400975068  b11 2.920520  b13 2.835262  margin +0.434287  complete True  agree True  within True
+model 14: POVM 2.353832633  seesaw 2.353832633  b11 2.886873  b13 2.750032  margin +0.396199  complete True  agree True  within True
+model 15: POVM 2.196723244  seesaw 2.196723244  b11 2.983978  b13 2.749775  margin +0.553052  complete True  agree True  within True
+model 16: POVM 2.510469741  seesaw 2.510469741  b11 2.968458  b13 2.841009  margin +0.330539  complete True  agree True  within True
+model 17: POVM 2.253766098  seesaw 2.253766098  b11 2.891498  b13 2.780246  margin +0.526480  complete True  agree True  within True
+model 18: POVM 2.344136333  seesaw 2.344136333  b11 2.887334  b13 2.841184  margin +0.497048  complete True  agree True  within True
+model 19: POVM 2.458061967  seesaw 2.458061967  b11 2.956256  b13 2.869561  margin +0.411499  complete True  agree True  within True
+C8 part 1 pass: True  part 2 pass: True
+margins: smallest 0.2694627136033607 largest 0.5530518249452929

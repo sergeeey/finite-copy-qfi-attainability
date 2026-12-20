@@ -1,0 +1,6 @@
+untampered_passes True
+lower_c_rejected True
+changed_S_entry_rejected True
+non_positive_S_rejected True
+doubled_H_rejected True
+NEGATIVE CONTROL PASS

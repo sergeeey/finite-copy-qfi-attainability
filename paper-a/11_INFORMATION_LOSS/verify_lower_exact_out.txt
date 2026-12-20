@@ -1,0 +1,8 @@
+C10a: certificate valid True; truth 1.0; lower bound 0.9999999999; relative gap 9.97e-11; PASS True
+C10b: certificate valid True; truth 809.0; lower bound 808.9999999030; relative gap 1.20e-10; PASS True
+identity_n1: F1 certificate VALID True; Phi_low_exact 1.288161833607; Phi_up_exact 1.288161837014; F2 low <= up True; width 2.555e-09; F3 True; float POVM value 1.288161833736; loss in [3.387862 %, 3.387862 %] (both ends exact, given the identity)
+identity_n2: F1 certificate VALID True; Phi_low_exact 2.663074436773; Phi_up_exact 2.663084793901; F2 low <= up True; width 3.884e-06; F3 True; float POVM value 2.663074437084; loss in [0.134320 %, 0.134709 %] (both ends exact, given the identity)
+qfi_inverse_n1: F1 certificate VALID True; Phi_low_exact 2.858579385405; Phi_up_exact 2.858579414595; F2 low <= up True; width 9.730e-09; F3 True; float POVM value 2.858579385691; loss in [4.714020 %, 4.714020 %] (both ends exact, given the identity)
+qfi_inverse_n2: F1 certificate VALID True; Phi_low_exact 2.994826552348; Phi_up_exact 2.994826638176; F2 low <= up True; width 2.861e-08; F3 True; float POVM value 2.994826561623; loss in [0.172445 %, 0.172448 %] (both ends exact, given the identity)
+tampering control: doubled vectors rejected True; changed bound rejected True; negative eps rejected True
+ALL VALID

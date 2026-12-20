@@ -1,0 +1,16 @@
+n1: lower certified eps=0.069000, upper certified eps=0.069480; <W,H(T)> at lower=-4.046e+07 (<0: True), at upper=4.289e+05 (>=0 required: True); witness stops certifying at eps0=0.069475 (in (0.069000, 0.069480] : True)
+n2s: lower certified eps=0.009500, upper certified eps=0.010760; <W,H(T)> at lower=-1.555e+14 (<0: True), at upper=4.129e+14 (>=0 required: True); witness stops certifying at eps0=0.009845 (in (0.009500, 0.010760] : True)
+n1: max |L_X|/grid = 1.130e-02
+n1: <W,H(T)>*den*grid = -2.0229e+10 (negative: True), M symmetric=True, M positive definite (exact)=False, order 5/18 | slope>0: True | not separable for every 0 <= eps < eps0 = 0.06947496 (exact rational eps0 = 2959000247/42590885112)
+n1: LOWER CERTIFICATE INVALID
+n1: negative control (a) rejected: True
+n1: <W,H(T)>*den*grid = 5.3613e+09 (negative: False), M symmetric=True, M positive definite (exact)=True, order 18/18 | slope>0: True | not separable for every 0 <= eps < eps0 = 0.06947496 (exact rational eps0 = 2959000247/42590885112)
+n1: LOWER CERTIFICATE INVALID
+n1: negative control (b) rejected: True
+n2s: max |L_X|/grid = 1.008e-02
+n2s: <W,H(T)>*den*grid = -7.7766e+16 (negative: True), M symmetric=True, M positive definite (exact)=False, order 16/63 | slope>0: True | not separable for every 0 <= eps < eps0 = 0.00984476 (exact rational eps0 = 2220668887413767/225568709541813294)
+n2s: LOWER CERTIFICATE INVALID
+n2s: negative control (a) rejected: True
+n2s: <W,H(T)>*den*grid = 5.1613e+18 (negative: False), M symmetric=True, M positive definite (exact)=True, order 63/63 | slope>0: True | not separable for every 0 <= eps < eps0 = 0.00984476 (exact rational eps0 = 2220668887413767/225568709541813294)
+n2s: LOWER CERTIFICATE INVALID
+n2s: negative control (b) rejected: True

@@ -1,0 +1,3 @@
+n1: n=1 D=9 columns=2602 |H_saved-H_rebuilt|max=0.00e+00 min c=0.00e+00 t=0.0694758666 eps_U=0.0694758666 max residual=6.66e-16 fro residual=1.50e-15 max 2nd singular value of lam(x)u reshapes=3.50e-16
+n2a: n=2 D=9 columns=868 |H_saved-H_rebuilt|max=0.00e+00 min c=0.00e+00 t=0.0000000000 eps_U=0.0000000000 max residual=4.55e-11 fro residual=4.55e-11 max 2nd singular value of lam(x)u reshapes=2.71e-16
+n2s: n=2 D=18 columns=1699 |H_saved-H_rebuilt|max=0.00e+00 min c=0.00e+00 t=0.0215122352 eps_U=0.0107561176 max residual=2.45e-10 fro residual=9.35e-10 max 2nd singular value of lam(x)u reshapes=3.86e-16

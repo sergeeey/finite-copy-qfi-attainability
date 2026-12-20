@@ -1,0 +1,7 @@
+n1: kind=sym n=1 dB=3 vectors=116 Casimir ok=True invariance ok=True shapes ok=True min weight >= 0: True | exact max |target - sum| = 0.000e+00 (exact zero: True) | eps certified = 1737/25000 = 0.06948000
+n1: CERTIFICATE VALID
+n2s: kind=sym n=2 dB=6 vectors=449 Casimir ok=True invariance ok=True shapes ok=True min weight >= 0: True | exact max |target - sum| = 0.000e+00 (exact zero: True) | eps certified = 269/25000 = 0.01076000
+n2s: CERTIFICATE VALID
+n2a: kind=antisym2 n=2 dB=3 vectors=117 Casimir ok=True invariance ok=True shapes ok=True min weight >= 0: True | exact max |target - sum| = 0.000e+00 (exact zero: True) | eps certified = 269/25000 = 0.01076000
+n2a: CERTIFICATE VALID
+ALL VALID

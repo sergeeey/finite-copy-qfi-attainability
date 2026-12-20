@@ -1,0 +1,18 @@
+{
+ "ctrl_D9": {
+  "t": 0.0,
+  "rel_slack": 0.0,
+  "cols": 276,
+  "obj": 0.0,
+  "rounds": 29,
+  "trace": 4.0
+ },
+ "ctrl_D18": {
+  "t": 0.0,
+  "rel_slack": 0.0,
+  "cols": 870,
+  "obj": 0.0,
+  "rounds": 110,
+  "trace": 16.0
+ }
+}

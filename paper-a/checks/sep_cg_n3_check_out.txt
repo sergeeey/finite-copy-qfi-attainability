@@ -1,0 +1,3 @@
+n=3: vectors 3036, nonzero weights 165, ||H - sum c v v^T||_F = 6.646e-10, ||H||_F = 9.443e+00
+max |ker^T v| over used vectors: 8.36e-16; min weight 7.268e-04; max 1.372e+00
+max second/first singular value of used vectors reshaped 3 x dV (0 means exact product): 3.50e-16

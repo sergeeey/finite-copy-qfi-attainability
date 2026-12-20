@@ -1,0 +1,2 @@
+n1: LP t=0.0694758666 eps_U=0.0694758666 | grid min over lam of lambda_min(M)=4.879e-07 | after refinement=-2.095e-09 | max|y|=2.768e-01 | grid points=60000 (hemisphere)
+n2s: LP t=0.0215122352 eps_U=0.0107561176 | grid min over lam of lambda_min(M)=5.440e-09 | after refinement=-1.340e-08 | max|y|=1.789e-01 | grid points=60000 (hemisphere)

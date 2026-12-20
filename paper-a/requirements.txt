@@ -1,0 +1,11 @@
+# Versions used for revision 10 (Python 3.13.2).
+numpy==2.3.4
+scipy==1.16.3
+sympy==1.14.0
+# cvxpy with Clarabel is needed by every script that imports it, directly or through
+# checks/tiles_dps.py or 11_INFORMATION_LOSS/compute_loss.py (searches, certificate
+# construction, numerical checks, 12_VERIFICATION_2026-12-16/theta_commutator_and_upper_bound.py).
+# In the default run of run_all_checks.py, 23 of the 25 entries work without it.
+# Versions for revision 10 were not recorded; these were used to test revision 11.
+cvxpy==1.9.2
+clarabel==0.11.1

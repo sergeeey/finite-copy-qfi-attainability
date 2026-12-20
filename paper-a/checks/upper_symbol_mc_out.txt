@@ -1,0 +1,10 @@
+T1: upper symbol test, r=3
+n=3 lam=(3, 0, 0) dim=10 samples=50000: L_fit=[ 4.99  -1.289 -0.703] L_pred(lam+2delta)=[ 5.  0. -2.] resid(pred)=0.0159 resid(no shift)=0.4005 typical_se=0.0040
+n=3 lam=(2, 1, 0) dim=8 samples=50000: L_fit=[ 3.988  0.994 -1.989] L_pred(lam+2delta)=[ 4.  1. -2.] resid(pred)=0.0198 resid(no shift)=0.5416 typical_se=0.0046
+n=3 lam=(1, 1, 1) dim=1 samples=50000: L_fit=[1. 1. 1.] L_pred(lam+2delta)=[ 3.  1. -1.] resid(pred)=0.0045 resid(no shift)=0.0000 typical_se=0.0030
+n=4 lam=(4, 0, 0) dim=15 samples=20000: L_fit=[ 6.023 -0.287 -1.679] L_pred(lam+2delta)=[ 6.  0. -2.] resid(pred)=0.0422 resid(no shift)=0.3978 typical_se=0.0059
+n=4 lam=(3, 1, 0) dim=15 samples=20000: L_fit=[ 4.969  1.007 -1.98 ] L_pred(lam+2delta)=[ 5.  1. -2.] resid(pred)=0.0344 resid(no shift)=0.3831 typical_se=0.0053
+n=4 lam=(2, 2, 0) dim=6 samples=20000: L_fit=[ 2.502  3.563 -2.006] L_pred(lam+2delta)=[ 4.  2. -2.] resid(pred)=0.0296 resid(no shift)=0.4735 typical_se=0.0059
+n=4 lam=(2, 1, 1) dim=3 samples=20000: L_fit=[ 3.978  0.048 -0.029] L_pred(lam+2delta)=[ 4.  1. -1.] resid(pred)=0.0147 resid(no shift)=0.4754 typical_se=0.0067
+T2: t* for Conlon E.5
+t* (E.5) = 0.03102714518325977  threshold N_3(1/t*-1) = 62.45968484006933  T2 requires t* <= 2/3: True

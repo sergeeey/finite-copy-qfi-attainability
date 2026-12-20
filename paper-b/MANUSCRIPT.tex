@@ -1,0 +1,854 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,enumitem,microtype}
+\usepackage[margin=1.15in]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\SEP}{\mathrm{SEP}_{\R}}
+\newcommand{\Sym}{\mathrm{Sym}}
+\newcommand{\dG}{d\Gamma}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\Cr}{\mathrm{Cr}}
+\newcommand{\M}{\mathfrak M}
+\newcommand{\A}{\mathbb A}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle#1|}
+
+\title[Finite-copy attainability in rank-deficient estimation]{Finite-copy attainability and persistent obstructions
+in rank-deficient quantum multiparameter estimation}
+\author{Sergey Boyko}
+\date{Preprint, version 1, 17 December 2026, doi:10.5281/zenodo.25312180. Not peer-reviewed; not reviewed by a human expert. Two references added 18 December 2026; no result changed.}
+
+\begin{document}
+
+\begin{abstract}
+Consider a multiparameter quantum model whose state at the reference point has rank $r$ and whose symmetric logarithmic
+derivatives (SLDs) there map the support into its orthogonal complement and back. When does a finite measurement on
+finitely many copies reproduce the whole quantum Fisher matrix? We assume the known necessary condition that the SLD
+blocks are symmetric in the parameters. (1) We give two necessary conditions at every non-zero support vector: a
+restricted single-copy problem must be solvable, and the remaining cross block must be compatible with the face of the
+separable cone that the solution occupies. (2) We show that these pointwise conditions are also sufficient when the
+closed kernel pairs of the model (a subspace of parameter directions and the common kernel of the
+corresponding operators, each determining the other) intersect pairwise trivially and the kernels of those pairs at which the restricted
+problem is solvable only on the boundary of the separable cone are orthogonal to all other kernels. (3) Some finite
+number of copies always suffices if $r\le2$, or if there are at most two parameters, or if $r=3$ and there are three
+parameters; in all other dimensions there are models for which no number of copies suffices. (4) There is a model
+($r=4$, four parameters) in which every restricted single-copy problem is solvable and nevertheless no number of
+copies suffices; changing only its cross block gives a model in which one copy fails but finitely many succeed.
+The necessity of the first of the two conditions, and the existence of models attainable at no number of copies
+for $r\ge4$, are also obtained in a companion manuscript.
+\end{abstract}
+
+\maketitle
+
+\noindent\emph{No claim of novelty or priority is made (see Section~\ref{sec:related}). AI systems were used
+substantially to derive, check and write this material; AI checks do not replace independent human review. See the section ``Human contribution and AI disclosure''.}
+
+\section{Introduction}
+
+For one parameter the quantum Cram\'er--Rao bound built on the SLD Fisher information is attained by a measurement on
+a single copy \cite{BC}. For several parameters the optimal measurements may be incompatible. Saturation conditions
+for general states, and the necessity of commutation of the SLDs on the support, are due to Yang, Pang, Zhou and
+Jordan \cite{YPZJ}; Nurdin studied necessary and sufficient conditions on the SLDs alone for one copy
+\cite{N1,N2}. For full-rank states non-saturation persists over every finite number of copies, while this need not
+hold for rank-deficient states \cite{CSLA}. The question studied here is which rank-deficient models close the gap at a
+finite number of copies and which do not. A single-copy instance is in \cite{Zen}: a rank-two state on $\C^{22}$ and
+twelve parameters for which no single-copy measurement attains the quantum Fisher matrix, although each
+eleven-parameter subset admits one. That model has $r=2$ and satisfies (S) (we checked this in exact Gaussian-integer
+arithmetic on the data of the record; the script is in the folder \texttt{checks} of the archive of this paper), so Theorem~\ref{thm:small} shows that its obstruction disappears at some finite
+number of copies. The present paper concerns every finite number of copies and does not use the computer-assisted
+certificates of \cite{Zen}.
+
+We study it inside one class of models (Section~\ref{sec:frame}) and answer it there in part. The class is restrictive: the SLDs have no
+support--support block. Within it the question becomes whether an explicit operator $G_n$, linear in $n$, belongs to a
+cone of real-separable operators. The answer is governed by the kernels of the matrix pencil
+$B(\lambda)=\sum\lambda_iA_i$ and by the faces of the cone.
+
+The symmetry condition (S) assumed below implies the weak commutativity $\tr(\rho[L_i,L_j])=0$. All statements of
+this paper concern exact equality $F^C=nF^Q$ at a finite number of copies; nothing is said about asymptotic
+attainability.
+
+\section{Related work}\label{sec:related}
+
+The reduction of attainability to membership in a cone is the single-copy criterion applied to $\rho^{\otimes n}$. For
+vanishing support--support blocks and a state maximally mixed on its support, the criterion ``separability of the Gram
+operator with real parameter vectors'' is proved for one copy in \cite[Appendix E.5]{CSLA}, which also applies it to
+two copies and gives a model with $r=p=3$, exactly certified, where one copy fails and two copies succeed.
+For rank-deficient models and one copy, attainability is equivalent to the existence of commuting SLDs on an enlarged
+Hilbert space when $F^Q\succ0$ (in the class this holds exactly when the $A_i$ are linearly independent over $\R$, since
+$v^{\mathsf T}F^Qv=\operatorname{tr}\bigl(Q\,W^\dagger W\bigr)$ with $W=\sum_iv_iA_i$); this is proved in \cite[Appendix B.1]{SYH} and restated in \cite[Theorem 1]{C2} and
+\cite[Theorem 16]{CSLA}. For real data \cite[Theorem C.2]{C2} turns it into membership of a matrix in the real separable
+cone. Lemma~\ref{lem:crit} for $n=1$ is the same criterion in cone form for complex supports: both are necessary and
+sufficient for the existence of a finite POVM with $F^C=F^Q$, so they agree when $F^Q\succ0$, and the proof here is
+direct. The case of $n$ copies is the criterion applied to $\rho^{\otimes n}$. We do not claim Lemma~\ref{lem:crit} as
+new; what it gives is the explicit operator $G_n$, linear in $n$, for an arbitrary $Q$.
+For one copy and arbitrary $(r,p)$ the class can be settled by a known theorem. The operator $G_1$ is a positive
+semidefinite element of the space of $p\times p$ real symmetric matrices tensored with $r\times r$ Hermitian ones, and
+every such element is the $G_1$ of some model of the class (factor it as $W^\dagger W$ with $W=[A_1\ \cdots\ A_p]$). So,
+by Lemma~\ref{lem:crit}, every model with given $(r,p)$ is attainable at $n=1$ if and only if every positive
+semidefinite element of that space lies in $\SEP(\C^r)$, and by \cite[Theorem 8.1]{Hil} this holds if and only if
+$p\le2$, or $r=1$, or $r+p\le5$. We have not seen this deduction stated. It concerns one copy; Theorem~\ref{thm:dim}
+concerns every finite $n$ and a different boundary.
+Theorem~\ref{thm:33} says that every model of the class with $r=p=3$ succeeds with some finite number of copies. Conic
+and separability formulations also appear in \cite{N1,HO,C2}. Deciding single-copy attainability is NP-hard
+\cite{C2}. Examples in which two copies succeed where one fails are in \cite{CSLA,Li}; \cite{Li} treats the gap to the
+Holevo bound and describes as open which rank-deficient models close it with finitely many copies. Our question,
+saturation of the full quantum Fisher matrix, is a narrower case of that problem. A Schur--Weyl reduction of
+finite-copy bounds is in \cite{ZH}.
+The Holevo bound itself is treated in \cite{Niu,YT}. Reference \cite{Niu} gives an explicit formula for it through $\beta$-logarithmic derivatives and shows that it is attained by a single-copy measurement if and only if the family of minimising observables contains a jointly measurable member, possibly on an enlarged Hilbert space. Reference \cite{YT} shows that its operator-feasible region is the intersection of the matrix constraints given by the whole family of $\beta$-logarithmic-derivative Fisher matrices, also for rank-deficient states, and notes that this does not assert finite-copy attainability of every feasible matrix. We read the main texts only, not their supplements; as far as these show, neither treats $n\ge2$ copies or saturation of the quantum Fisher matrix. This paragraph was added after the checks recorded in \texttt{CLAIMS.md}.
+
+Theorem~\ref{thm:local} describes explicitly the directions that are feasible for $\SEP$ at $M\otimes I$; for the cone
+of positive semidefinite matrices the corresponding description is standard (see \cite{Pataki}). For scalar Hermitian
+functions, zeros can obstruct a representation as a quotient of squared norms \cite{Varolin}. The obstruction of
+Theorem~\ref{thm:obs} is of another kind: the matrix function $F$ of Section~\ref{sec:proof2} is already a Hermitian sum
+of squares, since $G_1\succeq0$, and what fails is a representation with real parameter vectors.
+
+For models without kernels, finite attainability follows from a Positivstellensatz for matrix polynomials on the sphere
+with effective degree bounds \cite{MNR}. For models with kernels our sufficiency proof uses the pure-state method for
+archimedean modules \cite{BSS} in the form of the Goodearl--Handelman criterion; the corresponding representation
+theorem for modules over commutative rings was published by Tan \cite{Tan}. Theorem~\ref{thm:lg} is an application of
+that mechanism to a module adapted to the kernels, combined with a cut-off construction. The case of models without
+kernels and the rank-one splitting are elementary. Lemma~\ref{lem:two} (two parameters) is a form of a known
+separability result \cite{KCKL}. Apart from the companion manuscript discussed next, a bounded literature search did
+not find Theorems~\ref{thm:local}, \ref{thm:lg}, \ref{thm:obs} and \ref{thm:dim} as stated. The search was not
+exhaustive and no novelty is claimed.
+
+\subsection*{Companion manuscript}
+The manuscript \cite{CN} of the same project treats the same class of models. It is a preprint that has not been
+reviewed by a human expert; its numbering is that of its revision 10. The overlapping statements are not presented
+here as separate results.
+\begin{enumerate}[label=(\alph*)]
+\item The compression used in the necessity part of Theorem~\ref{thm:local} is \cite[Lemma 1]{CN}, and the necessity of
+condition (i) is \cite[Theorem 2]{CN}, which gives it for every number of copies up to $n$.
+\item Adjoining a support vector annihilated by all $A_i$, so that a single-copy obstruction persists for all $n$, is a
+case of \cite[Theorem 2]{CN}. With it, \cite[Corollaries 4 and 5]{CN} obtain, for every $r\ge4$, models attainable
+at no $n$ with particular numbers of parameters. So existence for $r\ge4$ is obtained there; all $p\ge3$ follow here
+from the monotonicity step in the proof of Theorem~\ref{thm:dim}. The $(4,3)$ base operator used here is built on
+the Tiles basis, which also underlies an example of \cite{CN} mentioned below. For $r=3$, \cite[Corollary 5]{CN}
+applies the same theorem to the four-parameter base operator of the present paper.
+\item For models without kernels, \cite[Theorem 7]{CN} states the threshold $n\ge\lfloor r^2/4\rfloor(1/t_*-1)$,
+where $t_*=\min_{\lambda\ne0}\sigma_r^2/\sigma_1^2$ for the singular values of $B(\lambda)$. In terms of $t_*$ alone
+this is sharper than the bound of Lemma~\ref{lem:nok}; for $r\ge5$ the spectral form of that lemma can nevertheless
+be smaller for particular spectra.
+\end{enumerate}
+In the other direction, \cite{CN} takes from the present paper the criterion (Lemma~\ref{lem:crit}, reproduced there
+with its proof), the rank-one splitting (Lemma~\ref{lem:split}), the case $r=2$ (Theorem~\ref{thm:small}) and the
+spin identity and threshold of Appendix~\ref{app:r2}. It does not
+prove condition (ii) or the equivalence of Theorem~\ref{thm:local}, Theorems~\ref{thm:lg}, \ref{thm:33} and
+\ref{thm:obs}, or Proposition~\ref{prop:F}; where it uses them, it cites the present paper.
+Theorem~\ref{thm:33} settles, for $p=3$, the case that \cite[Corollary 8]{CN} does not decide by its own means; it is
+consistent with the example of \cite[Section 6A$'$]{CN} with $r=p=3$, built on the Tiles operator, which is reported to be attainable exactly
+for $n\ge3$. Theorem~\ref{thm:obs} gives an obstruction other than that of \cite[Theorem 2]{CN}.
+
+\section{Framework}\label{sec:frame}
+
+\subsection*{Model} $\mathcal H=\C^r\oplus\C^d$. At $\theta=0$ the state is $\rho=Q\oplus0$ with $Q\succ0$,
+$\tr Q=1$. The parameters are indexed by $i=1,\dots,p$, and the SLDs at $\theta=0$ are
+$L_i=\bigl(\begin{smallmatrix}0&A_i^\dagger\\A_i&0\end{smallmatrix}\bigr)$ with $A_i\in\C^{d\times r}$. The states form
+a $C^1$ family of constant rank $r$ near $\theta=0$ (such families exist for every choice of the $A_i$). Put
+$T_{ij}:=A_i^\dagger A_j$. The quantum Fisher matrix is $F^Q_{ij}=\operatorname{Re}\tr(QT_{ij})$, and $n$ copies have
+$nF^Q$.
+
+\subsection*{Attainability} A measurement is a finite POVM on $\mathcal H^{\otimes n}$ independent of $\theta$. An
+outcome with positive probability at $\theta=0$ contributes $\nabla p\,\nabla p^{\mathsf T}/p$ to the classical Fisher
+matrix $F^C$; an outcome of zero probability contributes $0$. The model is \emph{attainable at $n$} if some finite
+POVM gives $F^C=nF^Q$. Appendix~\ref{app:null} shows that any convention that takes limit values for null outcomes
+gives the same class of attainable models.
+
+\subsection*{Cone} $\mathcal S_n:=(\C^r)^{\otimes n}$ and
+$G_n:=\sum_{ij}\ket i\bra j\otimes\sum_{q=1}^nT_{ij}^{(q)}$, where $T^{(q)}$ acts on factor $q$. Further,
+$\SEP(\mathcal K):=\mathrm{cone}\{\lambda\lambda^{\mathsf T}\otimes xx^\dagger:\lambda\text{ real},\ x\in\mathcal K\}$;
+it is closed. $B(\lambda):=\sum\lambda_iA_i$.
+
+\begin{lemma}[criterion for fixed $n$; for $n=1$ in other forms see \cite{SYH,C2,CSLA}]\label{lem:crit}
+$(A_i)$ is attainable at $n$ if and only if $G_n\in\SEP(\mathcal S_n)$.
+\end{lemma}
+\begin{proof}
+Let $\mathcal K_k\subset\mathcal H^{\otimes n}$ be spanned by vectors with exactly $k$ factors in $\C^d$, so
+$\mathcal S_n=\mathcal K_0$ is the support of $\rho_n:=\rho^{\otimes n}$; let $P$ project onto it. Let $L_i^{(n)}$ be
+the $n$-copy SLDs; they change $k$ by $\pm1$. Define $\mathcal L$ on $\mathcal K_1$ by
+$(\mathcal Ly)_i:=PL_i^{(n)}y$. A direct computation gives $\mathcal L\mathcal L^\dagger=G_n$.
+
+\emph{Necessity.} For an effect $E$ put $X_0=E^{1/2}\rho_n^{1/2}$, $X_i=E^{1/2}L_i^{(n)}\rho_n^{1/2}$. In the real
+inner product $\operatorname{Re}\tr(X^\dagger Y)$ we have $\langle X_0,X_0\rangle=p$,
+$\langle X_0,X_i\rangle=\partial_ip$, and the matrices $N=[\langle X_i,X_j\rangle]$ sum to $nF^Q$ over the outcomes.
+Gram positivity gives $N\succeq\nabla p\nabla p^{\mathsf T}/p$ if $p>0$ and $N\succeq0$ always, so attainment forces
+equality: $X_i=\lambda_iX_0$ with real $\lambda_i$ if $p>0$, and $X_i=0$, $X_0=0$ if $p=0$. In both cases
+$E^{1/2}(L_i^{(n)}-\lambda_i)\rho_n^{1/2}=0$, so every $u$ in the range of $E$ satisfies
+$(\mathcal Lu_1)_i=\lambda_iu_0$, where $u_k$ is the component in $\mathcal K_k$. Writing all effects as sums of
+rank-one terms and using $\sum u_1u_1^\dagger=I$ on $\mathcal K_1$, we get
+$G_n=\sum(\mathcal Lu_1)(\mathcal Lu_1)^\dagger=\sum\lambda\lambda^{\mathsf T}\otimes u_0u_0^\dagger$.
+
+\emph{Sufficiency.} Let $G_n=\sum_k\lambda_k\lambda_k^{\mathsf T}\otimes x_kx_k^\dagger$. Take
+$y_k\in(\ker\mathcal L)^\perp$ with $\mathcal Ly_k=\lambda_k\otimes x_k$; then $\sum y_ky_k^\dagger$ is the projector
+onto $(\ker\mathcal L)^\perp$. For $\kappa$ large, $R:=P-\kappa^{-2}\sum x_kx_k^\dagger\succeq0$. The effects
+$E_k^\pm=\ket{\pm x_k+\kappa y_k}\bra{\pm x_k+\kappa y_k}/(2\kappa^2)$, the projectors onto an orthonormal basis of
+$\ker\mathcal L$, the operator $R$, and the projector onto $\bigoplus_{k\ge2}\mathcal K_k$ sum to $I$, and a direct
+computation gives $F^C=nF^Q$.
+\end{proof}
+
+\begin{proposition}[necessity of symmetric blocks, known \cite{YPZJ}]
+If $T_{ij}\ne T_{ji}$ for some $i,j$, the model is attainable at no $n$.
+\end{proposition}
+\begin{proof}
+Elements of $\SEP$ have equal $(i,j)$ and $(j,i)$ blocks. So $D=T_{ij}-T_{ji}$ satisfies $\sum_qD^{(q)}=0$; partial
+traces give $D=0$.
+\end{proof}
+
+\noindent\textbf{Standing assumption (S):} $T_{ij}=T_{ji}$ for all $i,j$. Then every $T_{ij}$ is Hermitian, and for
+real $\lambda,\mu$ we have $B(\lambda)^\dagger B(\mu)=B(\mu)^\dagger B(\lambda)$.
+
+\subsection*{Kernels} For $z\in\C^r$ let $M(z)$ be the real symmetric $p\times p$ matrix
+$M(z)_{ij}:=z^\dagger T_{ij}z$, and $U(z):=\ker M(z)=\{\lambda\in\R^p:B(\lambda)z=0\}$. A pair $(U,K)$ with $U\ne0$,
+$K\ne0$ is \emph{closed} if $K=\bigcap_{\lambda\in U}\ker B(\lambda)$ and $U=\{\lambda:B(\lambda)K=0\}$.
+
+\begin{lemma}\label{lem:R}
+Under (S) there are finitely many closed pairs $(U_a,K_a)$, $a=1,\dots,m$.
+\end{lemma}
+\begin{proof}
+The closed pairs form a semialgebraic set. If it were infinite it would contain a smooth non-constant arc
+$(U(s),K(s))$ of constant dimensions. Take smooth sections $\lambda(s)$, $x(s)$. Differentiating $B(\lambda)x=0$ and
+using (S),
+$\|B(\lambda')x\|^2=-x^\dagger B(\lambda')^\dagger B(\lambda)x'=-(B(\lambda)x)^\dagger B(\lambda')x'=0$. So
+$B(\lambda')x=0$ for all $x\in K$, hence $\lambda'\in U$; thus $U(s)$, and then $K(s)$, is constant.
+\end{proof}
+
+For a closed pair let $G_a$ be the compression of $G_1$ to $U_a\otimes K_a^\perp$, that is, the blocks $T_{ij}$ with
+$i,j$ running over a basis of $U_a$, compressed to $K_a^\perp$; these blocks vanish on $K_a$.
+
+\section{Main results}
+
+For a positive operator $G_a\in\SEP$ let $F_a$ be the smallest face of $\SEP(U_a\otimes K_a^\perp)$ containing it and
+\[
+\Cr(F_a):=\text{real span}\,\{ue^{\mathsf T}\otimes xx^\dagger:\ e\in U_a^\perp,\ uu^{\mathsf T}\otimes
+xx^\dagger\in F_a\}.
+\]
+The \emph{cross block} of the pair is the block of $G_1$ between $U_a$ and $U_a^\perp$.
+
+\begin{theorem}[local conditions]\label{thm:local}
+Fix $z$ and let $U=U(z)$. There is a real $t$ with $G_1+tM(z)\otimes I\in\SEP$ if and only if (i) the compression
+$G_{UU}$ of $G_1$ to $U$ belongs to $\SEP$ and (ii) the block $G_{UU^\perp}$ belongs to $\Cr(F)$, where $F$ is the
+smallest face containing $G_{UU}$. If the model is attainable at some $n$, then (i) and (ii) hold for every $z\ne0$.
+\end{theorem}
+
+\begin{theorem}[local--global principle]\label{thm:lg}
+Assume (S) and
+\begin{description}[leftmargin=3em,style=sameline]
+\item[(T1)] $K_a\cap K_b=0$ and $U_a\cap U_b=0$ for $a\ne b$.
+\end{description}
+Let $\mathcal B$ be the set of pairs for which $G_a$ is not in the interior of $\SEP(U_a\otimes K_a^\perp)$ (interior relative to the real space of Hermitian
+operators whose $(i,k)$ and $(k,i)$ blocks coincide), and assume
+\begin{description}[leftmargin=3em,style=sameline]
+\item[(O)] $K_a\perp K_b$ for every $a\in\mathcal B$ and every $b\ne a$.
+\end{description}
+Then the following are equivalent: the model is attainable at some $n$; it is attainable at all large $n$; (i) and (ii)
+of Theorem~\ref{thm:local} hold at every $z\ne0$; (i) and (ii) hold for every $a\in\mathcal B$.
+\end{theorem}
+
+\begin{remark}
+Condition (O) refers to the inner product of the model. The proof does not allow it to be arranged by a change of
+the support basis
+$A_i\to A_iR$: for non-unitary $R$ and $n\ge2$ the operator $G_n(AR)$ is in general not
+$(R^\dagger)^{\otimes n}G_n(A)R^{\otimes n}$. Whether finite attainability is unchanged by such a change, and whether
+(O) can be weakened, for instance to linear independence of the kernels, is open.
+\end{remark}
+
+\begin{corollary}
+Under (S): if $\dim U(z)\le1$ for all $z\ne0$, the model is attainable at all large $n$. If there is only one closed
+pair, attainability at some $n$ is decided by conditions (i), (ii) at that pair.
+\end{corollary}
+
+\begin{theorem}\label{thm:small}
+Under (S), if $r\le2$ or $p\le2$, the model is attainable at all large $n$ (for $p\le2$ already at $n=1$).
+\end{theorem}
+
+\begin{theorem}\label{thm:33}
+Under (S), if $r=3$ and $p=3$, the model is attainable at all large $n$.
+\end{theorem}
+
+\begin{theorem}[an obstruction invisible to restricted single-copy problems]\label{thm:obs}
+There is a model with $r=4$, $p=4$, $d=9$ satisfying (S) in which $G_{UU}\in\SEP$ for every $z\ne0$, and which is
+attainable at no $n$.
+\end{theorem}
+
+\begin{theorem}[dimensions]\label{thm:dim}
+There is a model with support dimension $r$ and $p$ parameters that satisfies (S) and is attainable at no $n$ if and
+only if $r\ge3$, $p\ge3$ and $(r,p)\ne(3,3)$.
+\end{theorem}
+
+\section{Proof of Theorem~\ref{thm:local}}\label{sec:proof1}
+
+\emph{Necessity in the equivalence.} Let $G_1+tM(z)\otimes I=\sum\mu\mu^{\mathsf T}\otimes xx^\dagger$ with
+$\mu=(u,v)\in U\oplus U^\perp$. Since $M(z)$ vanishes on the $UU$ and $UU^\perp$ blocks,
+$G_{UU}=\sum uu^{\mathsf T}\otimes xx^\dagger$ and $G_{UU^\perp}=\sum uv^{\mathsf T}\otimes xx^\dagger$. The first
+identity gives $G_{UU}\in\SEP$, and by the face property each $uu^{\mathsf T}\otimes xx^\dagger$ lies in $F$; the
+second then gives $G_{UU^\perp}\in\Cr(F)$.
+
+\emph{Sufficiency.} Choose finitely many atoms $u_ku_k^{\mathsf T}\otimes x_kx_k^\dagger\in F$ spanning the
+finite-dimensional space generated by all atoms of $F$. Since $G_{UU}$ is in the relative interior of $F$,
+$G_{UU}=\varepsilon\sum_k(\text{atoms})+R$ with $\varepsilon>0$ and $R\in F$. By (ii),
+$G_{UU^\perp}=\sum_ku_k\nu_k^{\mathsf T}\otimes x_kx_k^\dagger$ with real $\nu_k\in U^\perp$. (Indeed, if
+$uu^{\mathsf T}\otimes xx^\dagger\in F$, then
+$uu^{\mathsf T}\otimes xx^\dagger=\sum_kc_ku_ku_k^{\mathsf T}\otimes x_kx_k^\dagger$, and contracting the second
+parameter index with a vector $w$, $w\cdot u\ne0$, shows that $u\otimes xx^\dagger$ lies in the span of the
+$u_k\otimes x_kx_k^\dagger$.) The atoms built from the vectors $(\sqrt\varepsilon\,u_k,\nu_k/\sqrt\varepsilon)$
+reproduce $\varepsilon\sum(\text{atoms})$ and $G_{UU^\perp}$. After subtracting them and $R\oplus0$, what remains lives
+in the $U^\perp U^\perp$ block and equals
+\[
+G_{U^\perp U^\perp}+tM_{U^\perp}\otimes I-\varepsilon^{-1}\sum\nu_k\nu_k^{\mathsf T}\otimes x_kx_k^\dagger .
+\]
+Relative to the space of Hermitian operators with symmetric blocks the identity is interior to $\SEP$ (it is the average
+of the generators $\lambda\lambda^{\mathsf T}\otimes xx^\dagger$ over a measure of full support, and the generators
+span), and $M_{U^\perp}\succ0$ is obtained from $I$ by a real congruence. So the remainder is in $\SEP$ for large $t$.
+
+\emph{Necessity for attainability.} By Lemma~\ref{lem:crit}, $G_n\in\SEP$. Compressing $G_n$ by
+$x\mapsto x\otimes z^{\otimes(n-1)}$ with $|z|=1$ gives $G_1+(n-1)M(z)\otimes I$ (this compression, and the
+resulting necessity of (i), are also in \cite[Lemma 1 and Theorem 2]{CN}). \qed
+
+\section{Proof of Theorem~\ref{thm:lg}}\label{sec:proof2}
+
+First we match the conditions at a point with the conditions at a pair. Let $z\in K_a\setminus\{0\}$. The closed pair
+generated by $z$, namely $U(z)\supset U_a$ together with $\bigcap_{\lambda\in U(z)}\ker B(\lambda)\ni z$, has a kernel
+meeting $K_a$, so by (T1) it is $(U_a,K_a)$; hence $U(z)=U_a$. For $u,u'\in U_a$ the operator $T_{uu'}=B(u)^\dagger B(u')$
+vanishes on $K_a$ from both sides, and for $w\in U_a^\perp$, $x\in K_a$ we have $T_{wu}x=B(w)^\dagger B(u)x=0$ with
+$T_{uw}=T_{wu}$ by (S). So $G_{UU}=G_a\oplus0$, the atoms of its decompositions lie in $U_a\otimes K_a^\perp$, the
+smallest face containing $G_{UU}$ is $F_a$, and conditions (i), (ii) at $z$ are the conditions $G_a\in\SEP$ and
+``cross block in $\Cr(F_a)$''. Attainability at some $n$ therefore implies (i), (ii) at every pair by
+Theorem~\ref{thm:local}, and only the implication ``(i), (ii) for $a\in\mathcal B\ \Rightarrow$ attainable at all large
+$n$'' needs proof.
+
+\subsection{Reductions} A real invertible substitution of the parameters changes $G_n$ by a real congruence on the
+parameter factor and preserves all the hypotheses and conclusions. Suppose the $A_i$ are linearly dependent over $\R$
+and let $N=\{\lambda:B(\lambda)=0\}\ne0$. Then $(N,\C^r)$ is a closed pair and $N\subset U_b$ for every closed pair, so
+by (T1) it is the only one. After a substitution the parameters in $N$ can be deleted without affecting membership in
+$\SEP$, and the remaining independent family has no closed pair: a closed pair $(U',K')$ of it would give the closed pair
+$(U'\oplus N,K')$ of the original family, different from $(N,\C^r)$. For the remaining family the argument below applies
+with no subspaces $K_a$. So we may assume that the $A_i$ are linearly independent; then $K_a\ne\C^r$.
+
+\begin{lemma}[lifting]\label{lem:lift}
+Let $N=r^2$, $z\in\C^N=\C^r\otimes\C^r$, and $\dG_n(X):=\sum_qX^{(q)}$ restricted to $\Sym^n(\C^N)$. If
+$\sum_{ij}\ket i\bra j\otimes\dG_n(T_{ij}\otimes I_r)\in\SEP(\Sym^n(\C^N))$, then $G_n\in\SEP(\mathcal S_n)$.
+\end{lemma}
+\begin{proof}
+Trace out the $n$ ancillas. Partial trace preserves the cone and yields $G_n(I\otimes C)$ with
+$C:=\tr_{\mathrm{anc}}\Pi_n$, where $\Pi_n$ is the symmetriser. $C=(n!)^{-1}\sum_\pi r^{\mathrm{cycles}(\pi)}\pi$
+commutes with symmetric sums and is positive definite: $\bra vC\ket v=\sum_k\|\Pi_n(v\otimes e_k)\|^2$ over a basis
+$(e_k)$ of the ancillas, so if it vanishes then $\Pi_n(v\otimes w)=0$ for every $w$, in particular for $w=\bar v$, which is
+impossible for $v\ne0$ because the symmetrisation of $\ket v\bra v$ has positive trace. The
+congruence by $I\otimes C^{-1/2}$ gives $G_n$.
+\end{proof}
+
+\subsection{The cone of symbols} Let $F(z)_{ij}:=z^\dagger(T_{ij}\otimes I_r)z/|z|^2$, a real symmetric positive
+semidefinite matrix function on $\mathbb{CP}^{N-1}$ with $\ker F(z)=\bigcap_cU(z_c)$, where $z=\sum_cz_c\otimes e_c$.
+Let $\A$ be the real coordinate ring of $\mathbb{CP}^{N-1}$ realised by rank-one projectors,
+$\mathsf S:=\{\sum|p|^2/|z|^{2n}:p\text{ forms of degree }n\}$, and
+$\M:=\{\sum s_tv_tv_t^{\mathsf T}:s_t\in\mathsf S,\ v_t\in\R^p\}$. The set $\mathsf S$ is closed under sums and
+products and is archimedean: for a Hermitian form $h$ of bidegree $(n,n)$ the form $C|z|^{2n}\pm h$ has a positive
+definite coefficient matrix for large $C$, hence is a sum of squares of forms. Since the map from operators $X$ on
+$\Sym^n$ to symbols $z^{\otimes n\dagger}Xz^{\otimes n}/|z|^{2n}$ is injective and the symbol of $\dG_n(X)$ is
+$n\,z^\dagger Xz/|z|^2$, $F\in\M$ implies the hypothesis of Lemma~\ref{lem:lift} for all large $n$. \emph{It suffices to
+show $F\in\M$.}
+
+Put $L_a:=K_a\otimes\C^r$. The matrix $F(z)$ has a non-zero kernel exactly on $\bigcup_aL_a$, and $\ker F=U_a$ on
+$L_a\setminus0$ (by (T1)). By (O), $L_a\perp L_b$ for $a\in\mathcal B$, $b\ne a$.
+
+\subsection{Atoms of the faces and the cut-off} For $a\in\mathcal B$, conditions (i), (ii) and the construction of
+Section~\ref{sec:proof1} give
+\[
+G_1=\sum_j\mu_j\mu_j^{\mathsf T}\otimes x_jx_j^\dagger+D_a,\qquad\mu_j\in\R^p,\quad x_j\in K_a^\perp,
+\]
+with $D_a$ supported on the block $U_a^\perp U_a^\perp$ (of any sign). Let
+$A_a(z):=\sum_j\mu_j\mu_j^{\mathsf T}\sum_c|(x_j\otimes e_c)^\dagger z|^2/|z|^2$. Then $A_a\in\M$, the numerators
+depend only on the component $h$ of $z$ orthogonal to $L_a$, and $A_a\xi=F\xi$ for every $\xi\in U_a$.
+
+For every $a$ write $z=x+h$ with $x\in L_a$, $h\perp L_a$, and put $t_a:=|h|^2/|z|^2$, $s_a:=1-t_a$. For
+$a\in\mathcal B$ and $P\ge2Q+1$ define $f_a:=\sum_{j<Q}\binom Pj t_a^js_a^{P-j}\in\mathsf S$. Let $Q_a$ be the
+orthogonal projector onto $L_a^\perp$ and $\mathfrak k_a\subset\A$ the ideal generated by the real and imaginary parts
+of the entries of $Q_aZQ_a$, where $Z$ is the rank-one projector of the point. This is \emph{not} the ideal of all
+functions vanishing on $L_a$: after complexification, $Z=zw^{\mathsf T}/(w^{\mathsf T}z)$, it is generated locally by
+the products $h_ik_j$ of the transverse coordinates of $z$ and of $w$. We have $t_a=\tr(Q_aZQ_a)\in\mathfrak k_a$, so
+$1-f_a=\sum_{j\ge Q}\binom Pjt_a^js_a^{P-j}$ lies in $\mathfrak k_a^Q$. For $a\in\mathcal B$ and $b\ne a$ we have
+$L_a\subset L_b^\perp$ by (O), so $s_a=\tr((I-Q_a)Q_bZQ_b)\in\mathfrak k_b$ and $f_a\in\mathfrak k_b^{P-Q+1}$.
+
+Set $F':=F-\sum_{a\in\mathcal B}f_aA_a$. The subtracted term is in $\M$, so it suffices that $F'\in\M$.
+
+\subsection{The module}\label{ss:module} Let $o_a:=Q+1$ for $a\in\mathcal B$ and $o_a:=1$ for $a\notin\mathcal B$, and
+\[
+J:=\{H\in\Sym_p(\A):\ H\xi\in\mathfrak k_a^{o_a}\ \text{for all }\xi\in U_a\text{ and all }a\}.
+\]
+
+\emph{$F'$ belongs to $J$.} By (S), for $\xi\in U_a$ the matrices $T_{\cdot\xi}$ are Hermitian and annihilate $K_a$ on
+both sides, so $F\xi\in\mathfrak k_a$. For $a\in\mathcal B$,
+$F'\xi=(1-f_a)F\xi-\sum_{b\ne a}f_bA_b\xi$ with the first term in $\mathfrak k_a^{Q+1}$ and the second in
+$\mathfrak k_a^{P-Q+1}$. For $a\notin\mathcal B$, $F'\xi=F\xi-\sum_{b\in\mathcal B}f_bA_b\xi\in\mathfrak k_a$.
+
+\emph{$J$ is generated over $\A$ by finitely many elements $vv^{\mathsf T}|p|^2/|z|^{2n}\in\M$}, where $p$ is a form of
+degree $n$ that is \emph{admissible} for $v$: it vanishes to order $o_a$ on $L_a$ whenever $v$ is not orthogonal to
+$U_a$.
+
+\begin{proof}
+Let $X=\{([z],[w])\in\mathbb P^{N-1}\times\mathbb P^{N-1}:w^{\mathsf T}z\ne0\}$. It is affine, its coordinate ring is
+$\A_{\C}=\A\otimes\C$ (with $Z=zw^{\mathsf T}/(w^{\mathsf T}z)$), and the real points are $w=\bar z$. Let
+$I_a\subset\C[z]$ be the ideal of $L_a$ and $I(v):=\bigcap I_a^{o_a}$, the intersection over the $a$ with $v$ not
+orthogonal to $U_a$; $I(v)_n$ is the space of admissible forms of degree $n$. Only finitely many distinct ideals $I(v)$
+occur. Choose a finite set $V$ of real vectors such that for every pair $a,b$ the matrices $vv^{\mathsf T}$ with
+$v\in V\cap E$ span $\Sym(E)$ for $E=U_a^\perp\cap U_b^\perp$, $U_a^\perp$, $U_b^\perp$ and $\R^p$. Choose $n$ not
+smaller than the degrees of generators of all $I(v)$; then $I(v)_n$ generates the ideal sheaf of $I(v)$. Let
+$\mathcal N$ be the subsheaf of $\Sym_p(\mathcal O_X)$ generated by
+$vv^{\mathsf T}p(z)q^*(w)/(w^{\mathsf T}z)^n$ with $v\in V$ and $p,q\in I(v)_n$, where
+$q^*(w):=\overline{q(\bar w)}$, and let $\mathcal J$ be the sheaf defined by the conditions of $J$. Clearly
+$\mathcal N\subset\mathcal J$. We compare stalks at $(z_0,w_0)$. By (T1), $z_0$ lies in at most one $L_a$ and $w_0$ in
+at most one $\overline{L_b}$; let $h$ and $k$ be the transverse coordinates of $z$ to $L_a$ and of $w$ to
+$\overline{L_b}$. Together they are part of a regular system of parameters, $\mathfrak k_a^o$ is $(h)^o$ or
+$(h)^o(k)^o$ there, and the local ideal of $I(v)$ at $z_0$ is $(h)^{o_a}$ or the unit ideal. So the stalk of
+$\mathcal N$ is
+\[
+\sum_{v\in V}vv^{\mathsf T}\cdot(h)^{o_a[v\not\perp U_a]}(k)^{o_b[v\not\perp U_b]} .
+\]
+Suppose first $a\ne b$. Since $U_a\cap U_b=0$, we can write $\R^p=W\oplus M_a\oplus M_b$ with
+$W=U_a^\perp\cap U_b^\perp$, $W\oplus M_a=U_b^\perp$ and $W\oplus M_b=U_a^\perp$; $M_a$ pairs non-degenerately with
+$U_a$, and $M_b$ with $U_b$. Hence $H\in\mathcal J$ means that, in these coordinates, the blocks touching $M_a$ lie in
+$(h)^{o_a}$, those touching $M_b$ lie in $(k)^{o_b}$, and so the block $M_aM_b$ lies in
+$(h)^{o_a}\cap(k)^{o_b}=(h)^{o_a}(k)^{o_b}$. By the choice of $V$,
+\[
+\mathcal N\supseteq\Sym(W)\otimes\mathcal O+\Sym(U_b^\perp)\otimes(h)^{o_a}+\Sym(U_a^\perp)\otimes(k)^{o_b}
++\Sym(\R^p)\otimes(h)^{o_a}(k)^{o_b},
+\]
+and every $H$ as described lies in the right-hand side. If $a=b$, then $H\in\mathcal J$ means that all blocks outside
+$\Sym(U_a^\perp)$ lie in $(h)^{o_a}(k)^{o_a}$, and
+$\mathcal N\supseteq\Sym(U_a^\perp)\otimes\mathcal O+\Sym(\R^p)\otimes(h)^{o_a}(k)^{o_a}$. The cases where only one of
+$z_0,w_0$, or neither, is special are the same with one ideal or none. So $\mathcal N=\mathcal J$.
+
+Since $X$ is affine, $J_{\C}=\Gamma(X,\mathcal J)$ is generated by the finitely many global generators of
+$\mathcal N$. Polarisation expresses $pq^*$ through the squares $(p+i^mq)(p+i^mq)^*$, and $p+i^mq$ is again admissible.
+So $J_{\C}$ is generated by finitely many elements $g_t=vv^{\mathsf T}|p|^2/|z|^{2n}$, which are real. If $H\in J$ and
+$H=\sum c_tg_t$ with $c_t\in\A_{\C}$, then $H=\sum(\operatorname{Re}c_t)g_t$.
+\end{proof}
+
+Consequently $u:=\sum_tg_t$ is an order unit of $(J,J\cap\M)$: for $x=\sum a_tg_t$ and large $C$,
+$Cu\pm x=\sum(C\pm a_t)g_t\in J\cap\M$. By the criterion of Goodearl--Handelman, in the form of \cite[Theorem 2.5]{BSS} (attributed there to
+Effros, Handelman and Shen), if $\varphi(F')>0$ for every pure state $\varphi$ then $mF'\in J\cap\M$ for some integer
+$m\ge1$; since $J\cap\M$ is a convex cone, $F'\in J\cap\M$. So it suffices
+that $\varphi(F')>0$ for every pure state $\varphi$ of $(J,J\cap\M,u)$. (A state is additive, positive and equal to
+$1$ at $u$; on a real vector space with an order unit it is then automatically $\R$-linear.)
+
+\subsection{Pure states}\label{ss:pure} For $s\in\mathsf S$ with $1-s\in\mathsf S$ the functionals
+$g\mapsto\varphi(sg)$, $g\mapsto\varphi((1-s)g)$ are positive and sum to $\varphi$; by purity
+$\varphi(sg)=\varphi(su)\varphi(g)$. Such $s$ span $\A$, so $\varphi(ag)=\chi(a)\varphi(g)$ with a ring homomorphism
+$\chi$, that is, a point $x\in\mathbb{CP}^{N-1}$; $\varphi$ factors through $J/\mathfrak m_xJ$.
+
+\emph{Case $x\notin\bigcup L_a$.} Here $J$ is locally all of $\Sym_p$, so $\varphi(H)=\tr(\sigma H(x))$ with
+$\sigma\succeq0$, $\sigma\ne0$. It suffices that $F'(x)\succ0$ (\S\ref{ss:pos}).
+
+\emph{Case $x\in L_a$.} Let $W:=U_a^\perp$, $c:=\operatorname{codim}L_a$, $o:=o_a$. Then
+$\varphi(H)=\tr(\sigma H_{WW}(x))+\Phi(\sigma_o(H))$, where $\sigma_o$ collects the coefficients of bidegree $(o,o)$ in
+$(h,\bar h)$ of the remaining blocks, an operator on $\Sym^o(\C^c)$ normalised so that $(h^{\otimes o})^\dagger\sigma_o
+h^{\otimes o}$ is that part. We test $\varphi$ on elements $vv^{\mathsf T}|p|^2/|z|^{2n}$ of $J\cap\M$ with $p$ admissible for $v$; they need
+not belong to the finite generating set. Those with $v=w\in W$ give $\sigma\succeq0$.
+Those with $v=w+m$, $m\in U_a$, and $p=q(h)g$ ($q$ any form of degree $o$, and $g(x)\ne0$ with $g$ vanishing to the
+required order on the other $L_b$) give $\Phi(mm^{\mathsf T}\otimes qq^\dagger)+\Phi((mw^{\mathsf T}+wm^{\mathsf T})
+\otimes qq^\dagger)\ge0$ for all $w$. So the mixed part of $\Phi$ vanishes and $\Phi$ is non-negative on all
+$mm^{\mathsf T}\otimes qq^\dagger$, that is, $\Phi\in\SEP(U_a\otimes\Sym^o)^*$. Moreover $F'_{WW}(x)=F_{WW}(x)\succ0$.
+
+For $a\in\mathcal B$ we have $F'_{U_aU_a}=(1-f_a)F_{U_aU_a}-\sum_{b\ne a}f_bA_{b,U_aU_a}$; the second term has order at
+least $P-Q+1\ge Q+2$, and the leading part of the first is
+$\binom PQ|h|^{2Q}h^\dagger(G_a\otimes I)h/|x|^{2(Q+1)}$. The symbol of $\dG_{Q+1}(X)$ on $\Sym^{Q+1}(\C^c)$ is
+$(Q+1)|h|^{2Q}h^\dagger Xh$. So $\sigma_{Q+1}(F')$ is a positive multiple of $\dG_{Q+1}(G_a\otimes I)$. For
+$a\notin\mathcal B$, $\sigma_1(F')=G_a\otimes I$.
+
+This operator is interior. For $a\notin\mathcal B$ it is clear, since $G_a-\varepsilon I\in\SEP$ implies
+$G_a\otimes I-\varepsilon I\in\SEP$. For $a\in\mathcal B$: for real $u\in U_a\setminus0$ and
+$y\in K_a^\perp\setminus0$ we have $B(u)y\ne0$, for otherwise the closed pair generated by $(u,y)$ contains $u$, so by
+(T1) it is $(U_a,K_a)$ and $y\in K_a$. Hence $X:=G_a-\varepsilon I$ is, for small $\varepsilon$, strictly positive on
+products ($\lambda^{\mathsf T}X(y)\lambda>0$) and has symmetric blocks. We use the identity (cf.\ \cite{Chiribella}),
+valid for every $X$ on $\C^D$,
+\begin{equation}\label{eq:chir}
+\Bigl(\sum_{q\le n}X^{(q)}\Bigr)\Pi_n=d_n\int\bigl[(n+D)\bra\phi X\ket\phi-\tr X\bigr]\,
+\ket\phi\bra\phi^{\otimes n}\,d\phi,\qquad d_n=\dim\Sym^n,
+\end{equation}
+with the normalised invariant measure $d\phi$ on unit vectors. (\emph{Proof:}
+$\int\ket\phi\bra\phi^{\otimes(n+1)}d\phi=\Pi_{n+1}/d_{n+1}$; apply $\tr_{n+1}[(I\otimes X)\,\cdot\,]$ and
+$\Pi_{n+1}=(n+1)^{-1}(I+\sum_{q\le n}\mathrm{swap}_{q,n+1})(\Pi_n\otimes I)$, which gives
+$\int\bra\phi X\ket\phi\ket\phi\bra\phi^{\otimes n}d\phi=(\tr X+\sum_qX^{(q)})\Pi_n/((n+1)d_{n+1})$, and
+$(n+1)d_{n+1}=(n+D)d_n$.) Applied to the operator $X\otimes I$ on $\C^c$, it gives $\dG_{Q+1}(X\otimes I)\in\SEP$ for all
+$Q\ge Q_0$, because the bracket is then a positive definite real symmetric matrix. Therefore
+$\dG_{Q+1}(G_a\otimes I)=\dG_{Q+1}(X\otimes I)+\varepsilon(Q+1)I$ is interior. In all cases $\Phi$ is strictly positive
+on it unless $\Phi=0$; since $(\sigma,\Phi)\ne(0,0)$, $\varphi(F')>0$.
+
+\subsection{Positivity away from the subspaces}\label{ss:pos} Choose first $Q\ge\max Q_0$, then $\delta>0$ small, then
+$P$ large.
+
+\emph{Far from all $L_a$} ($t_a\ge\delta$): $F\succeq c_\delta I$ by compactness and
+$f_a\le\mathrm{Prob}[\mathrm{Bin}(P,\delta)<Q]\to0$.
+
+\emph{Near $L_b$, $b\notin\mathcal B$} ($0<t:=t_b\le\delta$). For $a\in\mathcal B$, $s_a\le t$ by (O), so
+$f_a\le QP^Qt^{P-Q+1}$. With $W=U_b^\perp$: $F_{U_bU_b}\succeq ct$ (strict positivity on products, as in
+\S\ref{ss:pure}), $\|F_{U_bW}\|\le Ct$ (for $u\in U_b$ and $x\in L_b$, (S) gives $T_{wu}x=B(w)^\dagger B(u)x=0$ and
+$T_{uw}=T_{wu}$, so only the $h$-part of $z$ contributes, twice), $F_{WW}\succeq c_WI$, and the perturbation
+$\sum f_aA_a$ has norm at most $CP^Qt^{P-Q+1}$. The Schur complement is positive for small $\delta$ and large $P$.
+
+\emph{Near $L_a$, $a\in\mathcal B$} ($0<t:=t_a\le\delta$). Put $g:=1-f_a\ge t^Q$ and
+$E:=\sum_{b\in\mathcal B,\,b\ne a}f_bA_b$. Since $s_b\le t$ by (O), $\|E\|/(gt)\le CP^Qt^{P-2Q}\to0$ uniformly. With
+$U=U_a$, $W=U^\perp$: $F'_{UU}=gF_{UU}-E_{UU}\succeq g(ct-\|E\|/g)I\succ0$ and $\|F'_{UW}\|\le C'gt$, so the Schur
+correction is at most $C''gt\le C''\delta$ with $C''$ independent of $P$ and $Q$, while
+$F'_{WW}=F_{WW}-f_aA_{a,WW}-E_{WW}$ with $\|A_a\|\le Ct$. Hence $F'(x)\succ0$. \qed
+
+\medskip
+The proof gives no explicit number of copies.
+
+\section{Small dimensions: proofs of Theorems~\ref{thm:small} and~\ref{thm:33}}
+
+\begin{lemma}\label{lem:A}
+A positive operator with symmetric blocks on $\C^p\otimes\C^s$ that is separable (in the complex sense) lies in
+$\SEP$. In particular, by \cite{HHH}, this holds for every such positive operator when $ps\le6$ with $p,s\ge2$.
+\end{lemma}
+\begin{proof}
+(The same averaging is used in \cite{CN}.) $G$ equals its partial transpose on the first factor. Averaging a
+decomposition $\sum aa^\dagger\otimes bb^\dagger$ with
+its partial transpose replaces $aa^\dagger$ by
+$(\operatorname{Re}a)(\operatorname{Re}a)^{\mathsf T}+(\operatorname{Im}a)(\operatorname{Im}a)^{\mathsf T}$. When
+$ps\le6$, symmetric blocks give a positive partial transpose, hence separability.
+\end{proof}
+
+\begin{lemma}[at most two parameters, cf.\ \cite{KCKL}]\label{lem:two}
+Under (S) with $\dim\spn_{\R}\{A_i\}\le2$, $G_1\in\SEP$.
+\end{lemma}
+\begin{proof}
+Reduce to $p\le2$. Let $W$ be in the dual cone; since $G$ and $\SEP$ are invariant under the partial transpose on the
+parameter factor, we may assume $W_{12}=W_{21}$. Then $P(t)=W_{11}+2tW_{12}+t^2W_{22}$ is positive semidefinite for
+real $t$, so by the matrix Fej\'er--Riesz theorem (proved in \cite{Rosenblum} on the unit circle; the
+real-line form follows by a Cayley transform) $P(t)=(Q_1+tQ_2)^\dagger(Q_1+tQ_2)$. The operator
+$[Q_a^\dagger Q_b]$ is positive and pairs with $G_1$ as $W$ does, because $G_{12}=G_{21}$.
+\end{proof}
+
+\begin{lemma}[rank-one splitting]\label{lem:split}
+Let $0\ne uv^\dagger\in\spn_{\R}\{A_i\}$. Then $G_n(A)=(\text{element of }\SEP)+G_n(A')$ for all $n$, where $A'$
+satisfies (S) and has a real span of dimension one less.
+\end{lemma}
+\begin{proof}
+For $C$ in the span, $vu^\dagger C$ is Hermitian by (S) and of rank at most one, so $C^\dagger u=r(C)v$ with $r$ real
+linear. Put $a(C):=r(C)/|u|^2$ and $C_\perp:=C-a(C)uv^\dagger$. Then $u^\dagger C_\perp=0$ and
+$C^\dagger D=a(C)a(D)|u|^2vv^\dagger+C_\perp^\dagger D_\perp$.
+\end{proof}
+
+\begin{lemma}[no kernels: explicit number of copies]\label{lem:nok}
+Assume (S) and $B(\lambda)y\ne0$ for all real $\lambda\ne0$ and $y\ne0$. Then $G_n\in\SEP$ for all
+$n\ge r\max_{|\lambda|=1}\tr S_\lambda/\lambda_{\min}(S_\lambda)-r^2$, where
+$S_\lambda:=B(\lambda)^\dagger B(\lambda)$.
+\end{lemma}
+\begin{proof}
+Apply \eqref{eq:chir} with $D=r^2$ and $X=T_{ij}\otimes I_r$. The bracket is
+$(n+r^2)\tr(\tau T_{ij})-r\tr T_{ij}$ with $\tau$ a density matrix, a real symmetric matrix whose quadratic form at
+$\lambda$, $|\lambda|=1$, is at least $(n+r^2)\lambda_{\min}(S_\lambda)-r\tr S_\lambda\ge0$. Then
+Lemma~\ref{lem:lift}.
+\end{proof}
+(Finiteness in this case also follows from \cite{MNR}. A sharper threshold in terms of $t_*$ is stated, by another
+method, in \cite[Theorem 7]{CN}.)
+
+\begin{proof}[Proof of Theorem~\ref{thm:small}]
+$r=1$: the $T_{ij}$ are real numbers and $G_1$ is a real positive matrix. $p\le2$: Lemma~\ref{lem:two}, and $G_n$ is a
+sum of copies of $G_1$ tensored with identities. $r=2$: apply Lemma~\ref{lem:split} while the span contains a rank-one
+element. What remains is either zero or has all non-zero $B(\lambda)$ of rank two; after passing to a basis,
+Lemma~\ref{lem:nok} applies. (A sharper threshold for this case is in Appendix~\ref{app:r2}.)
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:33}]
+If the $A_i$ are dependent, use Lemma~\ref{lem:two}. Assume they are independent.
+
+\emph{Common kernel} ($B(\lambda)z=0$ for all $\lambda$, some $z\ne0$): $G_1$ lives on $\C^3\otimes z^\perp$, of size
+$3\times2$; Lemma~\ref{lem:A}.
+
+\emph{Some $z$ with $\dim U(z)=2$:} take parameters with $A_1z=A_2z=0$ and $b:=A_3z\ne0$. By (S),
+$A_1^\dagger b=A_2^\dagger b=0$. With $P$ the projector onto $\C b$, $PA_1=PA_2=0$, so
+$G_1(A)=G_1(PA)+G_1((1-P)A)$. The first term is $E_{33}\otimes A_3^\dagger PA_3\in\SEP$. All $(1-P)A_j$ annihilate $z$,
+so the second lives on $3\times2$; Lemma~\ref{lem:A}.
+
+In these cases one copy suffices. \emph{Otherwise} $\dim U(z)\le1$ for all $z\ne0$. Then each $U_a$ is a line, the pairs
+satisfy (T1), and $G_a$, the compression of $B(\lambda_a)^\dagger B(\lambda_a)$ to $K_a^\perp$, is positive definite,
+hence interior. So $\mathcal B$ is empty, (O) is void, and Theorem~\ref{thm:lg} applies.
+\end{proof}
+The same last step proves the first statement of the Corollary. The second is Theorem~\ref{thm:lg}: with a single
+closed pair, (T1) and (O) are vacuous.
+
+\section{Persistent obstructions: proofs of Theorems~\ref{thm:obs} and~\ref{thm:dim}}
+
+\subsection{Six product vectors}\label{ss:six} Let
+\begin{align*}
+u_1,\dots,u_6&=(1,0,0),\ (0,1,0),\ (0,0,1),\ (1,1,1),\ (1,2,3),\ (1,-5,10),\\
+g_1,\dots,g_6&=(1,0,0),\ (0,1,0),\ (0,0,1),\ (1,1,1),\ (1,3,2),\ (1,10,-5).
+\end{align*}
+They satisfy
+\[
+u_6\otimes g_6=\sum_{s\le5}\alpha_s\,u_s\otimes g_s,\qquad\alpha=(21,-105,-105,-35,15),
+\]
+and the vectors $u_s\otimes g_s$, $s\le5$, span a five-dimensional space $\mathcal V$. The product vectors
+$\lambda\otimes x\in\mathcal V$ ($x$ complex) are exactly the multiples of the six $u_s\otimes g_s$: for
+$[\lambda]\in\mathbb P^2$ the condition on $x$ is $C(\lambda)x=0$ with a $4\times3$ matrix of linear forms, and an exact
+Gr\"obner basis computation shows that the ideal of its $3\times3$ minors defines a zero-dimensional scheme of length
+six (Appendix~\ref{app:checks}); the six points are distinct. Moreover the six matrices
+$P_s:=(u_s\otimes g_s)(u_s\otimes g_s)^{\mathsf T}$ are linearly independent, and so are the six tensors
+$u_s\otimes g_sg_s^{\mathsf T}$. Any three of $u_1,\dots,u_6$, and any three of $g_1,\dots,g_6$, are linearly
+independent.
+
+\subsection{The model of Theorem~\ref{thm:obs}} The support is $\C^3\oplus\C z$. Let
+$e_1,\dots,e_5,f_1,f_2,f_3,h$ be orthonormal in $\C^9$. For $y\in\C^3$ define
+\begin{align*}
+A_iy&=\sum_{s\le5}(u_s)_i(g_s^{\mathsf T}y)e_s,&A_iz&=0\qquad(i=1,2,3),\\
+A_wy&=\sum_{s\le5}\alpha_s(g_6^{\mathsf T}y)e_s+\sum_ky_kf_k,&A_wz&=h.
+\end{align*}
+Then $T_{ij}=\sum_{s\le5}(u_s)_i(u_s)_jg_sg_s^{\mathsf T}$ and $T_{iw}=(u_6)_ig_6g_6^{\mathsf T}$ on $\C^3$, the blocks
+between $\C^3$ and $z$ vanish, and (S) holds.
+
+\emph{Stationary directions.} $B(\lambda)z=\lambda_wh$, so $U(z)$ is the span of the first three parameters. If
+$B(\lambda)y=0$ with $y\notin\C z$ then, from the $f$ and $h$ components, $\lambda_w=0$, and
+$(\lambda\cdot u_s)(g_s\cdot y')=0$ for all $s$, where $y'$ is the $\C^3$ part of $y$. Any split of $\{1,\dots,5\}$ into
+two sets has one set with three or more elements, and any three $u_s$, and any three $g_s$, are linearly independent; so
+$\lambda=0$ or $y'=0$. Hence the only closed pair is $(\R^3\times0,\C z)$.
+
+\emph{The face.} $G_{UU}=\sum_{s\le5}P_s\in\SEP$, so (i) holds. Atoms of any $\SEP$-decomposition of $G_{UU}$ lie in its
+range $\mathcal V$, hence are among the six points. Since the $P_s$ are independent, the decomposition is unique and the
+sixth weight is zero: $F$ is generated by the five atoms. Then $\Cr(F)=\spn\{u_s\otimes g_sg_s^{\mathsf T}:s\le5\}$. The
+cross block is $u_6\otimes g_6g_6^{\mathsf T}$, and the six tensors $u_s\otimes g_sg_s^{\mathsf T}$ are independent. So
+(ii) fails at $z$, and by Theorem~\ref{thm:local} the model is attainable at no $n$. For every other $y$, $U(y)=0$ and
+condition (i) is empty. \qed
+
+\begin{remark}
+The cross block equals $\sum_{s\le5}\alpha_s(u_s\otimes g_s)g_6^{\mathsf T}$, so it lies in the range of $G_{UU}$: the
+positivity test for block matrices sees nothing. Only the finer condition (ii) detects the obstruction.
+\end{remark}
+
+\subsection{The same face with another cross block} Let $e_1,\dots,e_6,f_1,f_2,f_3,h$ be orthonormal in $\C^{10}$, let
+$\alpha'=(\alpha,-1)\in\R^6$, let $\Pi$ be the orthogonal projector of $\spn\{e_s\}$ onto $\alpha'^\perp$, and let
+$\gamma=(10,0,0,0,0,0)$. Define $A_i$ $(i=1,2,3)$ as above with the sum over $s\le6$, and
+\[
+A_wy=\Pi\sum_{s\le6}\gamma_s(g_s^{\mathsf T}y)e_s+\sum_ky_kf_k,\qquad A_wz=h.
+\]
+
+\begin{proposition}\label{prop:F}
+This model has $r=p=4$, satisfies (S), has the single closed pair $(\R^3\times0,\C z)$, and satisfies (i), (ii). It is
+not attainable at $n=1$, but it is attainable at all $n\ge N_0$ for an explicit $N_0$.
+\end{proposition}
+\begin{proof}
+Since $\sum\alpha'_su_s\otimes g_s=0$, the columns of $A_1,A_2,A_3$ lie in $\alpha'^\perp$. Hence, on $\C^3$,
+$T_{ij}=\sum_{s\le6}(u_s)_i(u_s)_jg_sg_s^{\mathsf T}$,
+$T_{iw}=\sum_s(u_s)_i\gamma_sg_sg_s^{\mathsf T}$ and $T_{ww}=\sum_s\gamma_s^2g_sg_s^{\mathsf T}-vv^{\mathsf T}+I$, where
+$v=\sum_s\alpha'_s\gamma_sg_s/|\alpha'|$; here $|v|^2=44100/23942\in(1,2)$. The closed pair is found as before, now with six vectors on each side. Now
+$G_{UU}=\sum_{s\le6}P_s$, the face is generated by all six atoms, and the cross block
+$\sum_s\gamma_su_s\otimes g_sg_s^{\mathsf T}$ lies in $\Cr(F)$: (i), (ii) hold.
+
+\emph{One copy fails.} Let $G_1=\sum\lambda\lambda^{\mathsf T}\otimes xx^\dagger$ with $\lambda=(l,\mu)$. The atoms with
+$l\ne0$ have $l\otimes x$ in $\mathcal V$; normalise them to $l=u_s$, $x=c\,g_s$. Independence of the $P_s$ gives
+$\sum|c|^2=1$ for each $s$, and independence of the $u_s\otimes g_sg_s^{\mathsf T}$ gives $\sum|c|^2\mu=\gamma_s$. By the
+Cauchy--Schwarz inequality the $(w,w)$ block is at least $\sum\gamma_s^2g_sg_s^{\mathsf T}$ on $\C^3$. It equals that
+matrix plus $I-vv^{\mathsf T}$, which is not positive because $|v|>1$.
+
+\emph{Many copies succeed.} A direct computation gives
+\[
+G_1+e_we_w^{\mathsf T}\otimes I_4=\sum_{s\le6}\binom{u_s}{\gamma_s}\binom{u_s}{\gamma_s}^{\!\mathsf T}\otimes
+g_sg_s^{\mathsf T}+e_we_w^{\mathsf T}\otimes\bigl((2I_3-vv^{\mathsf T})\oplus2\bigr)\in\SEP .
+\]
+The space $(\C^3\oplus\C z)^{\otimes n}$ splits into sectors according to the set of factors lying in $\C^3$; on a
+sector with $k$ such factors $G_n$ acts as $G_k^\circ+(n-k)\,e_we_w^{\mathsf T}\otimes I$, where $G_k^\circ$ belongs to the
+restriction of the $A_i$ to $\C^3$. By the displayed identity, $G_k^\circ+k\,e_we_w^{\mathsf T}\otimes I\in\SEP$. The
+restricted model has no kernels (the $f$-part forces $\lambda_w=0$), so by Lemma~\ref{lem:nok}
+there is an explicit $N$ with $G_k^\circ\in\SEP$ for $k\ge N$. Take $N_0=2N$: if $k<N$ then $n-k>k$, and if $k\ge N$ both terms are in $\SEP$.
+\end{proof}
+This proof does not use Theorem~\ref{thm:lg}. An explicit, very crude, value of $N_0$ (about $1.6\cdot10^{20}$) is
+derived in the accompanying script; the smallest $n$ is not known.
+
+\subsection{Proof of Theorem~\ref{thm:dim}} There is no obstruction for $r\le2$ or $p\le2$
+(Theorem~\ref{thm:small}) and for $(r,p)=(3,3)$ (Theorem~\ref{thm:33}).
+
+\emph{$(r,p)=(3,4)$.} Let $V$ be the $8\times5$ matrix (row index $=2\cdot$parameter $+$ support coordinate)
+\[
+% BEGIN-V
+V=\begin{pmatrix}
+2&0&0&0&0\\
+0&2&0&0&0\\
+-1-i&1-i&i&1&-i\\
+0&0&2&0&0\\
+0&0&0&2&0\\
+0&0&0&0&2\\
+1-i&0&i&1&1\\
+-1-i&-1&1&-i&-2
+\end{pmatrix}.
+% END-V
+\]
+The Hermitian $M$ for which $G=VMV^\dagger$ has symmetric blocks form a one-dimensional space, spanned by
+\[
+% BEGIN-M
+M=\begin{pmatrix}
+4&-2&4-i&-3&2\\
+-2&4&-2&2&-2\\
+4+i&-2&7&-3&2\\
+-3&2&-3&3&-2\\
+2&-2&2&-2&2
+\end{pmatrix},
+% END-M
+\]
+which is positive definite (leading principal minors $4,12,32,16,8$). Each summand of a $\SEP$-decomposition of $G$ has
+range inside that of $G$ and symmetric blocks, so is a multiple of $G$; but it has rank one and $G$ has rank five. Hence
+$G\notin\SEP$. (That such states exist on $\C^2\otimes\C^4$ is known: entangled states with positive partial
+transposition were constructed there in \cite{PH}, and extremal ones of ranks $(5,5)$ in \cite{AGKL}; the matrix above is
+an exact certificate in our conventions.) Take $A$ with $A^\dagger A=G$ ($r=2$, $p=4$) and add a support vector $v$ with
+$A_iv=0$ for all $i$. Compressing $G_n$ by $x\mapsto x\otimes v^{\otimes(n-1)}$ returns $G\oplus0$, so $G_n\notin\SEP$
+for all $n$ (this way of making a single-copy obstruction persist is a case of \cite[Theorem 2]{CN}).
+
+\emph{$(r,p)=(4,3)$.} Let $\Pi_T$ project onto the span of the five product vectors of the Tiles unextendible product
+basis \cite{UPB} in $\C^3\otimes\C^3$ and $G=I-\Pi_T$, which has symmetric blocks and no product vector in its range.
+Add $v$ as above. (Another model with $(r,p)=(4,3)$ is in \cite[Corollary 4]{CN}.)
+
+\emph{Monotonicity.} Adding a support vector annihilated by all $A_i$ raises $r$ by one; adding a parameter with a
+non-zero operator whose range is orthogonal to all others raises $p$ by one. Both preserve (S) and linear independence,
+and the old $G_n$ is a compression of the new one. The set $\{r\ge3,\,p\ge3\}\setminus\{(3,3)\}$ is generated upwards by
+$(3,4)$ and $(4,3)$. \qed
+
+\section{Quantitative remarks}
+
+Lemma~\ref{lem:nok} gives an explicit threshold when $B(\lambda)$ has full column rank for all $\lambda\ne0$, and
+Appendix~\ref{app:r2} gives the sharper bound $n\ge1/t_*-1$ for $r=2$ when $\operatorname{rank}B(\lambda)=2$ for all
+$\lambda\ne0$. These are sufficient, not minimal. When kernels are present, Theorem~\ref{thm:lg} is non-effective;
+Proposition~\ref{prop:F} shows an example where an explicit bound can still be obtained.
+
+\section{Limitations}
+
+SLDs without a support--support block; constant rank (used for the independence of the null-outcome convention); finite
+POVMs; no statement about the physical realisability or size of the measurement. Theorem~\ref{thm:lg} needs (T1) and
+(O) and gives no number of copies. Theorem~\ref{thm:33} relies on Theorem~\ref{thm:lg} with $\mathcal B$ empty.
+
+\section{Open problems}
+
+\begin{enumerate}
+\item Can (O) be removed or weakened in Theorem~\ref{thm:lg}? Is finite attainability unchanged under an arbitrary
+change of the support basis $A_i\to A_iR$?
+\item Is the pointwise condition of Theorem~\ref{thm:local} sufficient without (T1)?
+\item An effective number of copies in the presence of kernels.
+\item The smallest $(r,p)$ admitting an obstruction of the type of Theorem~\ref{thm:obs}.
+\item Models with a non-zero support--support block of the SLDs.
+\end{enumerate}
+
+\section{Conclusion}
+
+In the class considered, the kernels of the pencil $B(\lambda)$ impose two necessary conditions for finite-copy
+attainability: solvability of the restricted single-copy problem, and compatibility of the cross block with the face it
+occupies. Under the stated hypotheses (T1) and (O) these conditions are also sufficient; whether they are sufficient
+in general is open. The second condition can fail while every restricted single-copy problem is solvable.
+
+\section*{Human contribution and AI disclosure}
+\emph{Tools.} Claude (Anthropic language models), used through Claude Code in interactive sessions, and ChatGPT (OpenAI), used as a separate chat-based assistant. The author relayed material between the tools. The distribution of specific mathematical results between the tools is not recorded, and no result of this manuscript is attributed here to either of them.
+
+\emph{Purpose and parts.} The problem formulation, the derivations and proofs, the computer code, the exact certificates, the checks, the comparison with the literature and the text of this manuscript and of the archive were produced by the AI systems.
+
+\emph{Human role.} The author, Sergey Boyko, directed the research, decided what to check and what to claim, relayed material between AI assistants, and made the decisions on authorship, licence, the joint release of this preprint with \cite{CN} and release without expert review. The author does not claim to have independently proved the theorems or personally verified the mathematical derivations or the code. No human expert has reviewed this manuscript.
+
+\emph{Responsibility.} The author, as depositor, is responsible for the content, including any errors. AI checks do not replace independent human review.
+
+\appendix
+
+\section{Null-outcome conventions}\label{app:null}
+
+For a constant-rank $C^1$ family the $n$-copy SLDs $L_i(\theta)$ with vanishing kernel block are continuous, so
+$N_{ij}(\theta)=\operatorname{Re}\tr(\rho_nL_iEL_j)$ is continuous. (The kernel block of an SLD does not enter
+$\rho_nL_i$, so this choice does not affect $N$ or the proof of Lemma~\ref{lem:crit}.) An outcome with $p=0$ in a
+neighbourhood of the point has $N=0$ there and contributes nothing under either convention. Wherever $p>0$,
+$F_E=\nabla p\nabla p^{\mathsf T}/p$ has rank at most one and $F_E\preceq N$. So every limit point $\bar F$ (the net is
+bounded) of a null outcome satisfies $\bar F\preceq N(0)$ and has rank at most one. If a POVM attains $nF^Q$ when null
+outcomes contribute $0$, then $N(0)=0$ on null outcomes, hence $\bar F=0$ and the same POVM attains it under the limit
+convention. Conversely, if it attains $nF^Q$ with limit values, then $N(0)=\bar F=\mu\mu^{\mathsf T}$, so
+$E^{1/2}L_i\rho_n^{1/2}=\mu_iY$ and $E^{1/2}\rho_n^{1/2}=0$. For a rank-one effect this says that
+$(\mathcal Lu_1)_i=\mu_iw$ with one vector $w\in\mathcal S_n$, so in the proof of Lemma~\ref{lem:crit} the null
+outcomes contribute terms $\mu\mu^{\mathsf T}\otimes ww^\dagger$ to $G_n$, which lie in $\SEP$.
+
+\section{Reproducible checks}\label{app:checks}
+
+Exact arithmetic (Python~3, sympy), folder \texttt{checks} of the accompanying package:
+\begin{itemize}
+\item \texttt{verify\_barrier\_and\_control.py} --- \S\ref{ss:six}, the models of Theorem~\ref{thm:obs} and
+Proposition~\ref{prop:F}, derived from the matrices $A_i$;
+\item \texttt{verify\_min\_dimensions.py}, \texttt{verify\_manuscript\_matrices.py} --- the $(3,4)$ and $(4,3)$ examples;
+the second reads the matrices from this source file;
+\item \texttt{verify\_identities.py} --- small instances of the identities used in Lemma~\ref{lem:crit},
+Lemma~\ref{lem:lift}, \eqref{eq:chir}, Lemma~\ref{lem:split} and Appendix~\ref{app:r2}.
+\end{itemize}
+Theorem~\ref{thm:lg} has no computational check.
+
+\section{A sharper threshold for \texorpdfstring{$r=2$}{r=2}}\label{app:r2}
+
+Assume $r=2$, (S), real linear independence of the $A_i$ and $\operatorname{rank}B(\lambda)=2$ for $\lambda\ne0$. Let
+$\sigma_1\ge\sigma_2$ be the singular values of $B(\lambda)$ and
+$t_*:=\min_{\lambda\ne0}\sigma_2^2/\sigma_1^2$. \textbf{Then $G_n\in\SEP$ for every $n\ge1/t_*-1$.}
+
+\begin{proof}
+Write $T_{ij}=\tau_{ij}I+\sum_a\theta^a_{ij}\sigma_a$ with Pauli matrices $\sigma_a$; $\tau$ and $\theta^a$ are real
+symmetric. Then $\sigma_{1,2}^2=\tau_\lambda\pm|\theta_\lambda|$, where
+$\tau_\lambda:=\lambda^{\mathsf T}\tau\lambda$ and $(\theta_\lambda)_a:=\lambda^{\mathsf T}\theta^a\lambda$. Hence
+$\rho_*:=\max|\theta_\lambda|/\tau_\lambda=(1-t_*)/(1+t_*)<1$. With $S_a$ the total spin of $n$ qubits,
+$G_n=n\tau\otimes I+2\sum_a\theta^a\otimes S_a$, and $(\C^2)^{\otimes n}=\bigoplus_jV_j\otimes\C^{M_j}$. For the spin
+coherent states $\ket m\in V_j$, $m\in S^2$ \cite{ACGT},
+\[
+\frac{2j+1}{4\pi}\int\ket m\bra m\,dm=I,\qquad\frac{(j+1)(2j+1)}{4\pi}\int m_a\ket m\bra m\,dm=S_a .
+\]
+(The first is Schur's lemma; the second integral is a vector operator, hence a multiple of $S_a$, and the multiple is
+found by tracing against $S_a$.) So the spin-$j$ block of $G_n$ is $\frac{2j+1}{4\pi}\int W_j(m)\otimes\ket m\bra m\,dm$
+with $W_j(m):=n\tau+2(j+1)\sum_am_a\theta^a$. It is real symmetric and
+$\lambda^{\mathsf T}W_j(m)\lambda\ge\tau_\lambda\bigl(n-2(j+1)\rho_*\bigr)$. Since $2(j+1)\le n+2$, $W_j(m)\succeq0$
+when $n\ge(n+2)\rho_*$, that is, $n\ge2\rho_*/(1-\rho_*)=1/t_*-1$.
+\end{proof}
+The mechanism (measure-and-prepare with coherent states) is the one behind the separability bounds for symmetric
+extensions \cite{NOP}; the constant is not a new phenomenon. The same number is the case $r=2$ of
+\cite[Theorem 7]{CN}.
+
+\begin{thebibliography}{99}\small
+\bibitem{CN} S. Boyko, \emph{Finite-copy attainability of the quantum Fisher information beyond
+qubit support: stationary directions and a full-rank converse}, companion preprint, revision 10 (2026), doi:10.5281/zenodo.25312168, not
+reviewed by a human expert.
+\bibitem{BC} S. L. Braunstein and C. M. Caves, Phys. Rev. Lett. \textbf{72}, 3439 (1994).
+\bibitem{YPZJ} J. Yang, S. Pang, Y. Zhou and A. N. Jordan, Phys. Rev. A \textbf{100}, 032104 (2019); arXiv:1806.07337.
+\bibitem{N1} H. I. Nurdin, arXiv:2402.11567.
+\bibitem{N2} H. I. Nurdin, corrections to \cite{N1}, IEEE Control Systems Letters, doi:10.1109/LCSYS.2024.3451468.
+\bibitem{CSLA} L. O. Conlon, J. Suzuki, P. K. Lam and S. M. Assad, arXiv:2208.07386v4.
+\bibitem{HO} M. Hayashi and Y. Ouyang, arXiv:2209.05218.
+\bibitem{C2} L. O. Conlon et al., arXiv:2609.35975.
+\bibitem{Li} C. Li, arXiv:2609.36874.
+\bibitem{ZH} J. Zhang and M. Hayashi, \emph{Schur--Weyl reduction of finite-copy precision bounds for multiparameter quantum estimation}, arXiv:2610.38299.
+\bibitem{Niu} C. Niu, J.-X. Liu, C. Wu, J. Fan and S. Yu, \emph{Explicit Holevo Cram\'er--Rao bound and its single-copy attainability}, arXiv:2612.24809.
+\bibitem{YT} K. Yamaguchi and H. Tajima, \emph{Exact characterization of the Holevo bound by a quantum Fisher information family}, arXiv:2609.31601.
+\bibitem{MNR} A. M\"uller-Hermes, I. Nechita and D. Reeb, Quantum \textbf{7} (2023); arXiv:1909.01705.
+\bibitem{BSS} S. Burgdorf, C. Scheiderer and M. Schweighofer, \emph{Pure states, nonnegative polynomials and sums of
+squares}, arXiv:0905.4161.
+\bibitem{Tan} C. Tan, \emph{Archimedean representation theorem for modules over a commutative ring}, arXiv:1706.05624.
+\bibitem{KCKL} B. Kraus, J. I. Cirac, S. Karnas and M. Lewenstein, arXiv:quant-ph/9912010.
+\bibitem{Chiribella} G. Chiribella, \emph{On quantum estimation, quantum cloning and finite quantum de Finetti
+theorems}, arXiv:1010.1875.
+\bibitem{HHH} M. Horodecki, P. Horodecki and R. Horodecki, Phys. Lett. A \textbf{223}, 1 (1996).
+\bibitem{UPB} C. H. Bennett, D. P. DiVincenzo, T. Mor, P. W. Shor, J. A. Smolin and B. M. Terhal, Phys. Rev. Lett.
+\textbf{82}, 5385 (1999); arXiv:quant-ph/9808030.
+\bibitem{Pataki} G. Pataki, \emph{Bad semidefinite programs: they all look the same}, arXiv:1112.1436.
+\bibitem{Varolin} D. Varolin, \emph{Geometry of Hermitian algebraic functions. Quotients of squared norms},
+arXiv:math/0504229.
+\bibitem{AGKL} R. Augusiak, J. Grabowski, M. Ku\'s and M. Lewenstein, \emph{Searching for extremal PPT entangled
+states}, arXiv:0907.4979.
+\bibitem{PH} P. Horodecki, \emph{Separability criterion and inseparable mixed states with positive partial
+transposition}, arXiv:quant-ph/9703004.
+\bibitem{ACGT} F. T. Arecchi, E. Courtens, R. Gilmore and H. Thomas, Phys. Rev. A \textbf{6}, 2211 (1972).
+\bibitem{NOP} M. Navascu\'es, M. Owari and M. B. Plenio, Phys. Rev. A \textbf{80}, 052306 (2009); arXiv:0906.2731.
+\bibitem{Rosenblum} M. Rosenblum, \emph{Vectorial Toeplitz operators and the Fej\'er--Riesz theorem}, J. Math.
+Anal. Appl. \textbf{23}, 139 (1968).
+\bibitem{SYH} J. Suzuki, Y. Yang and M. Hayashi, \emph{Quantum state estimation with nuisance parameters}, J. Phys. A
+\textbf{53}, 453001 (2020); arXiv:1911.02790; corrigendum J. Phys. A \textbf{57}, 129501 (2024).
+\bibitem{Hil} R. Hildebrand, \emph{Semidefinite descriptions of low-dimensional separable matrix cones}, Linear Algebra
+Appl. \textbf{429}, 901 (2008); arXiv:math/0701571. Theorem numbers are those of arXiv version~1; the journal version was not checked.
+\bibitem{Zen} S. Boyko, \emph{An inclusion-minimal non-attainable parameter set in rank-deficient multiparameter
+quantum estimation}, preprint, Zenodo, version 1.0 (2026), doi:10.5281/zenodo.24982735.
+\end{thebibliography}
+\end{document}

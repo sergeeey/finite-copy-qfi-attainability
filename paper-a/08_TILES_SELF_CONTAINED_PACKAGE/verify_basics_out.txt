@@ -1,0 +1,12 @@
+PASS (a1) G_1 symmetric
+PASS (a2) blocks T_ij = T_ji
+PASS (a3) blocks T_ij are symmetric matrices
+PASS (d) 18*G_1 integer
+PASS (b1) rank G_1 = 4 (got 4)
+PASS (b2) G_1^2 = G_1 (orthogonal projector of rank 4, hence PSD)
+PASS (b3) trace G_1 = 4
+PASS (c) J = (1/3)[tr T_ij] equals (1/54)[[21,3,-6],[3,30,3],[-6,3,21]]
+J = [[7/18, 1/18, -1/9], [1/18, 5/9, 1/18], [-1/9, 1/18, 7/18]]
+J eigenvalues: [1/2, 5/12 - sqrt(33)/36, sqrt(33)/36 + 5/12]
+PASS (c2) J positive definite (all leading minors > 0)
+ALL BASIC CHECKS PASS

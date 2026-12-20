@@ -1,0 +1,18 @@
+ctrl D=9 round 0: cols=108 t=0.87473058 eps=t/n later; rel slack=0.000e+00 min pricing=-1.07e+00 new=6 0s
+ctrl D=9 round 10: cols=168 t=0.05548490 eps=t/n later; rel slack=0.000e+00 min pricing=-1.61e-01 new=6 0s
+ctrl D=9 round 20: cols=228 t=0.01850205 eps=t/n later; rel slack=0.000e+00 min pricing=-5.85e-02 new=6 1s
+ctrl D=9 round 28: cols=276 t=0.00000000 eps=t/n later; rel slack=0.000e+00 min pricing=0.00e+00 new=0 2s
+RESULT ctrl D=9: {'t': 0.0, 'rel_slack': np.float64(0.0), 'cols': 276, 'obj': 0.0, 'rounds': 29, 'trace': 4.0}
+ctrl D=18 round 0: cols=216 t=3.89612395 eps=t/n later; rel slack=2.357e-02 min pricing=-2.03e+03 new=6 0s
+ctrl D=18 round 10: cols=276 t=0.64094249 eps=t/n later; rel slack=0.000e+00 min pricing=-4.40e-01 new=6 1s
+ctrl D=18 round 20: cols=336 t=0.36078297 eps=t/n later; rel slack=0.000e+00 min pricing=-2.74e-01 new=6 2s
+ctrl D=18 round 30: cols=396 t=0.23549008 eps=t/n later; rel slack=0.000e+00 min pricing=-1.48e-01 new=6 4s
+ctrl D=18 round 40: cols=456 t=0.14888293 eps=t/n later; rel slack=0.000e+00 min pricing=-1.39e-01 new=6 5s
+ctrl D=18 round 50: cols=516 t=0.12412201 eps=t/n later; rel slack=0.000e+00 min pricing=-1.17e-01 new=6 7s
+ctrl D=18 round 60: cols=576 t=0.08675666 eps=t/n later; rel slack=0.000e+00 min pricing=-1.11e-01 new=6 8s
+ctrl D=18 round 70: cols=636 t=0.05320413 eps=t/n later; rel slack=0.000e+00 min pricing=-7.12e-02 new=6 11s
+ctrl D=18 round 80: cols=696 t=0.03488233 eps=t/n later; rel slack=0.000e+00 min pricing=-6.62e-02 new=6 14s
+ctrl D=18 round 90: cols=756 t=0.02232979 eps=t/n later; rel slack=0.000e+00 min pricing=-7.25e-02 new=6 17s
+ctrl D=18 round 100: cols=816 t=0.01003807 eps=t/n later; rel slack=0.000e+00 min pricing=-4.54e-02 new=6 20s
+ctrl D=18 round 109: cols=870 t=0.00000000 eps=t/n later; rel slack=0.000e+00 min pricing=0.00e+00 new=0 23s
+RESULT ctrl D=18: {'t': 0.0, 'rel_slack': np.float64(0.0), 'cols': 870, 'obj': 0.0, 'rounds': 110, 'trace': 16.0}

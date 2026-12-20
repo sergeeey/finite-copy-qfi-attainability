@@ -1,0 +1,3 @@
+<W,G_B> * 18 * grid = -73235472 negative: True
+M positive definite (exact): True (checked up to order 63 )
+CERTIFICATE VALID

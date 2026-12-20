@@ -1,0 +1,8 @@
+[PASS] SHA-256 of the instance file is 7ffac523ea9480d87244c7335a5d03e1dc3b686d7035ebbcf8840ceafababdf8
+[PASS] 16 blocks of 80 integers
+[PASS] (S): T_ij == T_ji for all 16 x 16 ordered pairs, violations: 0
+[PASS] the test is not vacuous: 208 of 240 off-diagonal blocks T_ij are non-zero
+[PASS] real rank of all 16 matrices A_i is 16 (found 16)
+[PASS] real rank of the twelve matrices with index 4..15 is 12 (found 12)
+[PASS] control: the wrong block layout violates (S)
+RESULT: PASS

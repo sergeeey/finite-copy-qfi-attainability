@@ -1,0 +1,4 @@
+block (2, 1, 0): dimension d=8 (Weyl dim 8), G_B is 24x24 integer; symmetric: True
+span(B) invariant under all E_ab (rank [B | E_ab B] = 8): True; Casimir C B = 9 B exactly: True
+terms: 216; negative weights: 0; exact identity G_B == sum w v v^T: True
+VALID

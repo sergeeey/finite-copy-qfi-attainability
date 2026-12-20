@@ -1,0 +1,6 @@
+sector (3, 0, 0): 164 terms with positive weight
+sector (2, 1, 0): 216 terms with positive weight
+sector (1, 1, 1): 3 terms with positive weight
+block terms: 383; after the six permutations: 2298; 81 x 81 identity exact: True
+negative control (no permutation average) reproduces G_3: False
+VALID

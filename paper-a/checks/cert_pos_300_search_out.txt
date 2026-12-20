@@ -1,0 +1,58 @@
+block (3, 0, 0): d=10, G_B integer 30x30, symmetric=True
+exact kernel check passed for the six vectors nu_k (x) c_k
+strata: 22
+round 0: cols=390 LP rel residual=5.4627e-01 | min pricing=-4.500e+00 | added=88 | 0s
+round 1: cols=478 LP rel residual=3.1916e-01 | min pricing=-3.240e+00 | added=88 | 1s
+round 2: cols=566 LP rel residual=1.7321e-01 | min pricing=-3.062e+00 | added=88 | 1s
+round 3: cols=654 LP rel residual=1.3060e-01 | min pricing=-1.640e+00 | added=88 | 1s
+round 4: cols=742 LP rel residual=1.0454e-01 | min pricing=-1.656e+00 | added=88 | 2s
+round 5: cols=830 LP rel residual=8.0021e-02 | min pricing=-1.734e+00 | added=88 | 2s
+round 6: cols=918 LP rel residual=6.1576e-02 | min pricing=-2.167e+00 | added=88 | 3s
+round 7: cols=1006 LP rel residual=5.2358e-02 | min pricing=-9.686e-01 | added=88 | 3s
+round 8: cols=1094 LP rel residual=4.7912e-02 | min pricing=-8.740e-01 | added=88 | 4s
+round 9: cols=1182 LP rel residual=4.1300e-02 | min pricing=-6.997e-01 | added=88 | 4s
+round 10: cols=1270 LP rel residual=3.6296e-02 | min pricing=-9.039e-01 | added=88 | 5s
+round 11: cols=1358 LP rel residual=3.0836e-02 | min pricing=-6.744e-01 | added=88 | 5s
+round 12: cols=1446 LP rel residual=2.5880e-02 | min pricing=-5.066e-01 | added=88 | 6s
+round 13: cols=1534 LP rel residual=2.2372e-02 | min pricing=-7.727e-01 | added=88 | 7s
+round 14: cols=1622 LP rel residual=1.7995e-02 | min pricing=-3.636e-01 | added=88 | 7s
+round 15: cols=1710 LP rel residual=1.5933e-02 | min pricing=-3.323e-01 | added=88 | 8s
+round 16: cols=1798 LP rel residual=1.2378e-02 | min pricing=-5.349e-01 | added=88 | 9s
+round 17: cols=1886 LP rel residual=1.0672e-02 | min pricing=-2.659e-01 | added=88 | 10s
+round 18: cols=1974 LP rel residual=9.3181e-03 | min pricing=-2.180e-01 | added=88 | 10s
+round 19: cols=2062 LP rel residual=7.9026e-03 | min pricing=-2.053e-01 | added=88 | 11s
+round 20: cols=2150 LP rel residual=7.1399e-03 | min pricing=-1.372e-01 | added=88 | 12s
+round 21: cols=2238 LP rel residual=6.7159e-03 | min pricing=-1.517e-01 | added=88 | 13s
+round 22: cols=2326 LP rel residual=5.5640e-03 | min pricing=-1.330e-01 | added=88 | 14s
+round 23: cols=2414 LP rel residual=5.1632e-03 | min pricing=-1.330e-01 | added=88 | 14s
+round 24: cols=2502 LP rel residual=4.8345e-03 | min pricing=-6.592e-02 | added=88 | 15s
+round 25: cols=2590 LP rel residual=4.2425e-03 | min pricing=-7.822e-02 | added=88 | 16s
+round 26: cols=2678 LP rel residual=3.6105e-03 | min pricing=-5.874e-02 | added=88 | 17s
+round 27: cols=2766 LP rel residual=3.2632e-03 | min pricing=-5.916e-02 | added=88 | 18s
+round 28: cols=2854 LP rel residual=2.7861e-03 | min pricing=-4.512e-02 | added=88 | 19s
+round 29: cols=2942 LP rel residual=2.5915e-03 | min pricing=-4.656e-02 | added=88 | 20s
+round 30: cols=3030 LP rel residual=2.3119e-03 | min pricing=-3.788e-02 | added=88 | 21s
+round 31: cols=3118 LP rel residual=2.0234e-03 | min pricing=-2.993e-02 | added=88 | 22s
+round 32: cols=3206 LP rel residual=1.8644e-03 | min pricing=-4.478e-02 | added=88 | 24s
+round 33: cols=3294 LP rel residual=1.7180e-03 | min pricing=-2.677e-02 | added=88 | 25s
+round 34: cols=3382 LP rel residual=1.5114e-03 | min pricing=-3.699e-02 | added=88 | 26s
+round 35: cols=3470 LP rel residual=1.4162e-03 | min pricing=-2.020e-02 | added=88 | 27s
+round 36: cols=3558 LP rel residual=1.2608e-03 | min pricing=-2.854e-02 | added=88 | 28s
+round 37: cols=3646 LP rel residual=1.0518e-03 | min pricing=-3.544e-02 | added=88 | 29s
+round 38: cols=3734 LP rel residual=9.1416e-04 | min pricing=-2.277e-02 | added=88 | 31s
+round 39: cols=3822 LP rel residual=8.1714e-04 | min pricing=-1.535e-02 | added=88 | 32s
+round 40: cols=3910 LP rel residual=7.0935e-04 | min pricing=-1.371e-02 | added=88 | 33s
+round 41: cols=3998 LP rel residual=6.3991e-04 | min pricing=-1.480e-02 | added=88 | 34s
+round 42: cols=4086 LP rel residual=4.5416e-04 | min pricing=-1.594e-02 | added=88 | 36s
+round 43: cols=4174 LP rel residual=3.8670e-04 | min pricing=-1.270e-02 | added=88 | 37s
+round 44: cols=4262 LP rel residual=2.6882e-04 | min pricing=-9.198e-03 | added=88 | 38s
+round 45: cols=4350 LP rel residual=2.2564e-04 | min pricing=-8.789e-03 | added=88 | 39s
+round 46: cols=4438 LP rel residual=1.6184e-04 | min pricing=-9.818e-03 | added=88 | 41s
+round 47: cols=4526 LP rel residual=1.1680e-04 | min pricing=-9.234e-03 | added=88 | 42s
+round 48: cols=4614 LP rel residual=8.8742e-07 | min pricing=-1.357e-02 | added=88 | 44s
+round 49: cols=4702 LP rel residual=0.000e+00 -> done | 45s
+final LP residual 0.000e+00, nonzero weights 164
+support size 164; min/max c on support 3.772e-01 5.117e+02
+exact system: 465 equations, 164 unknowns, float rank 164
+exact identity holds: True; negative weights: 0; min weight 5.763e-10
+wrote cert_pos_300.json with 164 terms

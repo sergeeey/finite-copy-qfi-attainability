@@ -1,0 +1,75 @@
+Saved outputs of the Tiles-model experiments (2026-12-13), copied verbatim from the terminal output files.
+Scripts: tiles_dps.py / tiles_dps_fast.py (level-1 DPS), tiles_sepdecomp.py (inner approximation),
+tiles_sym_series.py (Sym^n series), tiles_rank_locus.py (rank-deficient elements).
+
+=== tiles_dps.py (CLARABEL, n = 1 and n = 2 antisymmetric block) with controls ===
+control separable: dim_V=3 minEig(G)=4.26e-01 rank~9 status=optimal p_min=6.546039809022476e-09
+control max-entangled: dim_V=3 minEig(G)=-1.89e-16 rank~1 status=optimal p_min=0.9999999999999999
+G1 minEig -9.203375409655471e-17 | symmetric blocks max|T_ij-T_ji| 0.0
+  psi_1..psi_5: product check sv2 = 0; rank M(mu) = 2 for each of the five UPB directions
+n=1 Casimir=3.0: dim_V=3 minEig(G)=-4.40e-17 rank~4 status=optimal p_min=0.13518801674445674
+n=2 Casimir=4.0 (lambda=(1,1,0)): dim_V=3 minEig(G)=7.41e-02 rank~9 status=optimal p_min=1.7315897390388545e-09
+
+=== tiles_dps_fast.py (n = 2, symmetric block lambda=(2,0,0); SCS eps=1e-6, 720 s) ===
+n=2 Casimir=8.0: dim_V=6 minEig=-2.27e-16 rank~12 status=optimal p_min=0.019501317153434984 time=719.7s
+(the fast code reproduces the n=1 value 0.13518801674445674 and the n=2 Casimir=4 value exactly)
+
+=== tiles_sepdecomp.py (inner approximation: relative Frobenius residual of the best separable decomposition found) ===
+control separable (d=3): rel residual 4.2185217348340154e-14
+control max-entangled (d=3): rel residual 0.6666666666666671
+n=1 Casimir=3.0 dim_V=3 S=36: rel residual 6.612e-02
+n=2 Casimir=4.0 dim_V=3 S=36: rel residual 2.980e-14
+n=2 Casimir=8.0 dim_V=6 S=72: rel residual 7.828e-03
+n=3 Casimir=3.0 dim_V=1 S=12: rel residual 5.211e-16
+n=3 Casimir=9.0 dim_V=16 S=192: rel residual 1.577e-13
+n=3 Casimir=15.0 dim_V=10 S=120: rel residual 1.073e-04
+
+=== tiles_sym_series.py (Sym^n block, more terms and iterations) ===
+n=1 Sym^n dim_V=3 minEig=-2.0e-16 S=45: rel residual 6.612e-02
+n=2 Sym^n dim_V=6 minEig=-2.4e-16 S=90: rel residual 7.822e-03
+n=3 Sym^n dim_V=10 minEig=1.5e-16 S=150: rel residual 5.845e-05
+n=4 Sym^n dim_V=15 minEig=-1.6e-17 S=225: rel residual 1.759e-05
+n=5 Sym^n dim_V=21 minEig=1.5e-16 S=315: rel residual 3.042e-05
+(n = 6 was stopped before completion; no value)
+
+=== tiles_scs_controls.py (SCS calibration, eps 1e-6) ===
+n=1 block with SCS: p_min = 0.13518803485156558 (Clarabel: 0.13518801674445674)
+random real-separable 3x6 operator, trace 16.0 (same trace as the n=2 symmetric block), N = 108: p_min = -2.8663667074555777e-11 (45 s)
+
+target n=2 symmetric block with SCS eps 1e-8 (stability check of 0.0195): stopped after about 45 minutes without a result; NOT completed, so the stability of p_min = 0.0195 to tighter tolerance is unchecked. Note: the 1e-6 run needed 720 s; the sign of the result (p_min clearly positive against a control of -3e-11) does not depend on the second digit.
+
+=== tiles_dps_n3.py (n = 3, block (3,0,0), dim_V = 10, N = 300; SCS eps 1e-6) ===
+target: status optimal, p_min = 7.093139883950802e-08 (235 s)
+positive control, random real-separable 3x10 operator with the same trace (40.0): p_min = -1.1769179098827324e-09 (442 s)
+Reading: the block passes level-1 DPS (p_min is zero within the solver tolerance, as the separable control is). A pass is only a relaxation: it does not certify separability.
+
+=== tiles_dps_sym.py (reduction to R^3 (x) Sym^2(C^d), real symmetric variable, redundant T_{BB'} cone dropped; exact for level 1) ===
+CORRECTION: validation on n = 2 (Sym^2, d = 6): reduced SCS eps 1e-6: p_min = 0.022348232646643235 (19 s); reduced CLARABEL (interior point): p_min = 0.02235030582757654 (60 s).
+The earlier unreduced SCS run gave 0.0195 (720 s): that value was inaccurate (about 13 % low); the two independent reduced runs agree with each other to 1e-4 relative. The corrected n = 2 value is 0.02235. The qualitative claim (clearly positive, against a control of -3e-11) is unchanged.
+n = 4 (d = 15, N_full = 675, N_reduced = 360, trace 80): target p_min = -1.2352509509035688e-06 (103 s); separable control (real phi, same trace): p_min = -2.547261222518924e-11 (117 s). The block passes the level-1 relaxation.
+n = 5 (d = 21, N_full = 1323, N_reduced = 693, trace 140): target p_min = 5.26225512416661e-07 (210 s); separable control (real phi): p_min = 1.273929254184401e-10 (340 s). The block passes the level-1 relaxation.
+A Clarabel run for n = 3 on the reduced formulation was stopped after about 50 minutes without a result (the n = 3 value 7.1e-8 comes from SCS on the unreduced formulation).
+Only the symmetric block (n,0,0) was tested for n = 4, 5; the other isotypic blocks of G_4, G_5 were not tested.
+
+=== tiles_dps_irreps.py (all irreps lambda |- n, one copy V_lambda each; W_lambda = range(row symmetriser) cap Casimir eigenspace; dim W matches the Weyl dimension in every case) ===
+Why one copy suffices: G_n acts as G^(lambda) (x) I on the lambda-isotypic part (Schur-Weyl); G^(lambda) (x) I separable iff G^(lambda) separable.
+n = 3: (3,0,0) d=10 p_min = 4.36e-07 (reproduces the unreduced value 7.1e-08 within solver tolerance); (2,1,0) d=8 p_min = 1.37e-09 (Clarabel; the solver is Clarabel for d <= 8 and SCS eps 1e-6 for larger d); (1,1,1) d=1 trivially separable.
+n = 4: (4,0,0) d=15 p_min = -9.4e-07; (3,1,0) d=15 p_min = 2.1e-11; (2,2,0) d=6 p_min = 1.0e-09; (2,1,1) d=3 p_min = 3.4e-10. All four blocks pass level-1 DPS.
+n = 5: (5,0,0) d=21 p_min = 5.25e-07; (4,1,0) d=24 p_min = -1.41e-10 (578 s); (3,2,0) d=15 p_min = -1.08e-09; (3,1,1) d=6 p_min = 2.2e-09; (2,2,1) d=3 p_min = 4.1e-10. All five blocks pass level-1 DPS.
+Summary: G_1 and G_2 fail level-1 DPS; G_3, G_4, G_5 pass it in every block (12 blocks, one trivial). No separable control of size d = 24 was run.
+Controls (separable operators of the same size and trace): d=10 -1.2e-09, d=15 -2.5e-11, d=21 1.3e-10.
+
+=== tiles_upb_check.py ===
+Gram matrix of the five vectors: max off-diagonal 3.8e-18; norms 1.
+min over 500 BFGS starts of sum_s |<psi_s|mu (x) phi>|^2 (complex unit mu, phi): 0.028416213335729298; 426 of 500 starts within 1e-9 of it.
+
+=== tiles_rank_locus.py ===
+distinct singular directions mu found (up to sign): 8 listed, 6 after removing the sign duplicates
+(e2, (0,1,-1)/sqrt2, e0, (2,-1,2)/3, (1,1,1)/sqrt3, (1,-1,0)/sqrt2): each has kernel dim of M(mu) = 1 (rank 2) and dim K_v = 1
+
+
+=== Note added 2026-12-13 (revision 4) ===
+The statements above about n >= 3 (inner search stalled, attainability neither certified nor excluded) are superseded by exact certificates:
+see cert_pos_{300,210,111}_verify_out.txt (blocks of G_3, all VALID, exact rational arithmetic), cert_n2_verify_out.txt (n = 2 non-separability), and
+monotone_identity_out.txt (Lemma 10: n G_{n+1} = sum_k embed_k(G_n)). Conclusion, conditional on Fact 1 and the Schur-Weyl reduction:
+the Tiles model is attainable exactly for n >= 3. The numerical results above are kept as the record of what was known before the certificates.

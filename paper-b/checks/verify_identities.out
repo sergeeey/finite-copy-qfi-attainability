@@ -1,0 +1,20 @@
+PASS Lemma 1: L L^+ = G_n (r=2,d=2,p=2,n=2)
+PASS Lemma 1: P L_i P = 0
+PASS Chiribella identity: C = (1/n!) sum r^cyc(pi) pi
+PASS Chiribella identity: C positive definite
+PASS Chiribella identity: C commutes with symmetric sums
+PASS Chiribella identity: tr_anc[dGamma(T x I) Pi_n] = dGamma(T) C
+PASS Chiribella identity: C = (1/n!) sum r^cyc(pi) pi
+PASS Chiribella identity: C positive definite
+PASS Chiribella identity: C commutes with symmetric sums
+PASS Chiribella identity: tr_anc[dGamma(T x I) Pi_n] = dGamma(T) C
+PASS section 6.5 identity (D=2, n=2)
+PASS section 6.5 identity (D=2, n=3)
+PASS section 6.5 identity (D=3, n=2)
+PASS Lemma 6: C^+ D = a(C)a(D)|u|^2 v v^+ + Cperp^+ Dperp
+PASS Appendix C: coherent-state formulas for spin 1/2
+PASS Appendix C: coherent-state formulas for spin 1
+PASS Appendix C: coherent-state formulas for spin 3/2
+PASS negative control: G_2(AR) = R^{x2+} G_2(A) R^{x2} is FALSE for non-unitary R
+PASS positive control: the same identity is TRUE for unitary R
+FAILED: none

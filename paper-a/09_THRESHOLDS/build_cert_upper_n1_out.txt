@@ -1,0 +1,7 @@
+n1: dB=3 D=9 basis leakage |(I-QQ^T)B|=0.00e+00 T=15633/12500 T_num=1.2505655991 delta=7.440e-05
+n1: rational numeric part: 35 vectors (0s)
+n1: max|R| = 7.440e-05, max|R0| = 6.840e-10
+n1: frame vectors=81, rank(A_F)=36, frame reproduces I(x)Gamma exactly
+n1: after float Delta: max|R1| = 2.021e-24
+n1: frame weights: min omega_j/(delta f_j) = 0.9999 (must be > 0)
+n1: builder self-check exact residual = 0 (zero: True), min weight 4.365e-42; saved 09_THRESHOLDS\cert_upper_n1.json (0s)

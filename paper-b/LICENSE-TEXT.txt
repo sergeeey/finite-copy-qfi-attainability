@@ -1,0 +1,7 @@
+Copyright (c) 2026 Sergey Boyko
+
+The manuscript, the documentation, the certificates, the saved outputs and all other files of this package except the Python
+scripts are licensed under the Creative Commons Attribution 4.0 International License (CC BY 4.0).
+License text: https://creativecommons.org/licenses/by/4.0/legalcode
+
+The Python scripts (*.py) are licensed under the MIT License, see LICENSE-CODE.txt.

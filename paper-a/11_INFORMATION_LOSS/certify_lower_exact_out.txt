@@ -1,0 +1,21 @@
+  C10a entangled control: dim 9, rank 1, terms 24, |Z Z^T - G| 3.33e-16
+  C10a entangled control: eps 1e-10, exact lower bound 0.999999999900
+  C10b separable control: dim 9, rank 6, terms 24, |Z Z^T - G| 2.84e-13
+  C10b separable control: eps 1e-10, exact lower bound 808.999999902976
+C10a: truth 1.0  lower bound 0.9999999999  below truth True  relative gap 9.97e-11
+C10b: truth 809.0  lower bound 808.9999999030  below truth True  relative gap 1.20e-10
+  see-saw identity n=1 all: best 1.288161833736, spread 8.55e-14
+  identity n=1: dim 9, rank 4, terms 24, |Z Z^T - G| 2.78e-16
+  identity n=1: eps 1e-10, exact lower bound 1.288161833607
+  see-saw identity n=2 sym: best 1.774185548151, spread 5.63e-04
+  see-saw identity n=2 anti: best 0.888888888889, spread 1.07e-13
+  identity n=2: dim 27, rank 21, terms 48, |Z Z^T - G| 2.78e-16
+  identity n=2: eps 1e-10, exact lower bound 2.663074436773
+  see-saw qfi_inverse n=1 all: best 2.858579385691, spread 2.02e-13
+  qfi_inverse n=1: dim 9, rank 4, terms 24, |Z Z^T - G| 2.78e-16
+  qfi_inverse n=1: eps 1e-10, exact lower bound 2.858579385405
+  see-saw qfi_inverse n=2 sym: best 1.994826552629, spread 5.34e-03
+  see-saw qfi_inverse n=2 anti: best 1.000000000000, spread 8.06e-14
+  qfi_inverse n=2: dim 27, rank 21, terms 48, |Z Z^T - G| 2.22e-16
+  qfi_inverse n=2: eps 1e-10, exact lower bound 2.994826552348
+DONE

@@ -1,0 +1,8 @@
+PASS V is 8 x 5 of rank 5
+PASS M is Hermitian
+PASS leading principal minors of M are 4, 12, 32, 16, 8
+PASS G = V M V^+ has symmetric blocks
+PASS the Hermitian solutions form a one-dimensional space
+PASS Tiles vectors are orthogonal
+PASS I - projector has rank 4 and symmetric blocks
+FAILED: none

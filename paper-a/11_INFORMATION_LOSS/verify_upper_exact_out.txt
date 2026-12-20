@@ -1,0 +1,6 @@
+C9 separable control: certificate valid True; G rebuilt from its product terms True; truth 809.0; bound 809.0000011788; relative excess 1.46e-09; PASS True
+identity_n1: E1 certificate VALID True; trace 4/3 ; Phi_up_exact 1.288161837014; phi_low (float POVM) 1.288161833736; E2 up >= low True; width 2.459e-09; E3 True; loss >= 3.387862 %, loss <= 3.387862 % (float)
+identity_n2: E1 certificate VALID True; trace 8/3 ; Phi_up_exact 2.663084793901; phi_low (float POVM) 2.663074437084; E2 up >= low True; width 3.884e-06; E3 True; loss >= 0.134320 %, loss <= 0.134709 % (float)
+qfi_inverse_n1: E1 certificate VALID True; trace 3 ; Phi_up_exact 2.858579414595; phi_low (float POVM) 2.858579385691; E2 up >= low True; width 9.635e-09; E3 True; loss >= 4.714020 %, loss <= 4.714020 % (float)
+qfi_inverse_n2: E1 certificate VALID True; trace 3 ; Phi_up_exact 2.994826638176; phi_low (float POVM) 2.994826561623; E2 up >= low True; width 2.552e-08; E3 True; loss >= 0.172445 %, loss <= 0.172448 % (float)
+ALL VALID
