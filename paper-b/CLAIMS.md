@@ -2,7 +2,7 @@
 
 Numbering follows `MANUSCRIPT.pdf`. "AI referee" = a separate model instance given the files and asked to break them;
 it is **not** human expertise. No claim has been read by a human mathematician.
-"Proved by hand" = a written proof produced by the AI drafting system without code; no human has checked it.
+"Proved by hand" = a written proof produced by AI, not machine-checked; no human has checked it.
 
 | Claim | Statement | Depends on | Checks | Status |
 |---|---|---|---|---|
