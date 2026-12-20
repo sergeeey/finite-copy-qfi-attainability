@@ -1,6 +1,6 @@
-"""Independent exact verification of a positive (separability) certificate for an irreducible block of G_3 (Tiles model).
+"""Exact verification of a positive (separability) certificate for an irreducible block of G_3 (Tiles model).
 
-Recomputes, from scratch and in exact integer/rational arithmetic,
+Recomputes using the shared exact_blocks.py and exact_tiles.py model construction in exact integer/rational arithmetic (not independent of the model construction),
   G_B = (I_3 (x) B)^T (18 G_3) (I_3 (x) B),  B = integer basis of one copy of V_lambda  (exact_blocks.block_basis, exact_tiles.Gn_int),
 reads cert_pos_<BLOCK>.json (terms: integer vectors m in Z^3, g in Z^d, weight w = w_num / w_den) and checks
   (a) every weight is >= 0,

@@ -9,3 +9,4 @@ sympy==1.14.0
 # Versions for revision 10 were not recorded; these were used to test revision 11.
 cvxpy==1.9.2
 clarabel==0.11.1
+# Outputs regenerated for revision 12 used Python 3.13.2, numpy 2.3.4, scipy 1.16.3, sympy 1.14.0.

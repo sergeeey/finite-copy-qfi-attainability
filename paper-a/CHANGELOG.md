@@ -1,5 +1,18 @@
 # Changelog
 
+## Revision 12 (2026-12-20)
+
+- The certified lower noise cutoffs are given as exact rationals; the two-copy value had been printed rounded upward.
+- The numerical pricing check is no longer read as a proof of optimality.
+- The low-rank PPT theorem is applied to effective local supports; the 3 x 3 rank frontier is unchanged.
+- The sufficient threshold of Theorem 7 is no longer read as necessary.
+- Section 6A': the Tiles family is no longer called open ([3, Theorem 4] covers it).
+- Added the convention for a singular quantum Fisher matrix.
+- Two verifier docstrings no longer claim independence of the model construction; two r = 4 checks use the economical SVD and their saved outputs were regenerated (only round-off figures differ); `verify_cert_lower.py` prints whether the cutoff is certified, and its two output files were regenerated; `verify_cert_lower_controls.py` prints the affine roots as fractions.
+- The reference to the companion preprint points to its version 2; Section 2 cites its null-outcome appendix.
+- `08_TILES_SELF_CONTAINED_PACKAGE/MATH.md`: the sentence that left open whether the union of the sets C_n is all of S now cites Theorems 4 and 6 of the companion preprint.
+- No theorem statement and no certificate data changed. No human expert review.
+
 ## Revision 11 (2026-12-20)
 
 - Header and abstract shortened; revision history moved here.

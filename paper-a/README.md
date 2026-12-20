@@ -1,10 +1,10 @@
 # Finite-copy attainability of the quantum Fisher information beyond qubit support
 
-Sergey Boyko. Preprint, revision 11. Previous version (revision 10): doi:10.5281/zenodo.25312168; all versions: doi:10.5281/zenodo.25312167. Start with `MANUSCRIPT.md`; changes are listed in `CHANGELOG.md`.
+Sergey Boyko. Preprint, revision 12. Previous version (revision 11): doi:10.5281/zenodo.25455655; all versions: doi:10.5281/zenodo.25312167. Start with `MANUSCRIPT.md`; changes are listed in `CHANGELOG.md`.
 
 Status: not peer-reviewed and not reviewed by a human expert. The note, proofs and code were produced with AI systems (Claude and ChatGPT)
 and checked only by AI, mostly by other instances of Claude (manuscript, Section 9). Novelty is claimed only as far as Section 7 of the manuscript says.
-Some statements, marked [3] in the text, rest on a companion preprint (doi:10.5281/zenodo.25312180), which is not in this archive.
+Some statements, marked [3] in the text, rest on a companion preprint (version 2; all versions: doi:10.5281/zenodo.25312179), which is not in this archive.
 
 ## Contents
 

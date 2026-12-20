@@ -4,8 +4,8 @@ Two preprints by Sergey Boyko with their code, certificates and data. Both are d
 
 | folder | preprint | this copy | DOI (all versions) |
 |---|---|---|---|
-| [`paper-a/`](paper-a/) | Finite-copy attainability of the quantum Fisher information beyond qubit support: stationary directions and a full-rank converse | revision 11 | [10.5281/zenodo.25312167](https://doi.org/10.5281/zenodo.25312167) |
-| [`paper-b/`](paper-b/) | Finite-copy attainability and persistent obstructions in rank-deficient quantum multiparameter estimation | version 1 | [10.5281/zenodo.25312179](https://doi.org/10.5281/zenodo.25312179) |
+| [`paper-a/`](paper-a/) | Finite-copy attainability of the quantum Fisher information beyond qubit support: stationary directions and a full-rank converse | revision 12 | [10.5281/zenodo.25312167](https://doi.org/10.5281/zenodo.25312167) |
+| [`paper-b/`](paper-b/) | Finite-copy attainability and persistent obstructions in rank-deficient quantum multiparameter estimation | version 2 | [10.5281/zenodo.25312179](https://doi.org/10.5281/zenodo.25312179) |
 
 Start with [`paper-a/MANUSCRIPT.md`](paper-a/MANUSCRIPT.md) and [`paper-b/MANUSCRIPT.pdf`](paper-b/MANUSCRIPT.pdf). Cite the Zenodo records, not this repository.
 

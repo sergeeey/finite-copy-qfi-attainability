@@ -1,6 +1,6 @@
 # Tiles model — self-contained verification package
 
-Independent re-verification of the exact certificates that the Tiles model G_1 = I_9 − Σ|ψ_s⟩⟨ψ_s| is not attainable with 2 copies but is with 3
+Re-verification of the exact certificates that the Tiles model G_1 = I_9 − Σ|ψ_s⟩⟨ψ_s| is not attainable with 2 copies but is with 3
 (conditional on Fact 1, not peer-reviewed; see `MATH.md`). Needs only Python ≥ 3.9 with `numpy` and `sympy`. No access to the original project is required.
 All arithmetic in the verifiers is exact (Python integers / Fractions); floating point appears only in the numerical cross-check mentioned in `MATH.md`.
 
@@ -15,7 +15,7 @@ python -I verify_cert_pos.py 111    # n = 3 block (1,1,1)            -> VALID
 python -I stability_eps.py          # certified eps* for G + eps*I   (needs cert_n2.npz)
 ```
 Expected results are in the `*_out.txt` files written by the last full run (2026-12-14; `verify_cert_pos_out.txt` holds only the last of the three block runs, the other two printed VALID with 164 and 216 terms): all verifiers print VALID, `stability_eps.py` prints
-`eps* = 3051478/366644817 = 0.0083227...`. (A later, separate certificate in `../09_THRESHOLDS/` raises this exact lower bound to 0.00984476.)
+`eps* = 3051478/366644817 = 0.0083227...`. (A later, separate certificate in `../09_THRESHOLDS/` raises this exact lower bound to 2220668887413767/225568709541813294 ≈ 0.0098447559146.)
 
 ## Files
 

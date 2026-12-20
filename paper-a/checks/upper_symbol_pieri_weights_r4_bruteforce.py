@@ -57,7 +57,8 @@ def run(lam, n):
         (np.ones(len(idx)), (idx, range(len(idx)))), shape=(r**n, len(idx)), dtype=complex
     )
     M = sp.vstack([R @ Bw for R in raise_ops]).toarray()
-    _, s, vh = np.linalg.svd(M, full_matrices=True)
+    assert M.shape[0] >= M.shape[1], "economical SVD must retain all right singular vectors"
+    _, s, vh = np.linalg.svd(M, full_matrices=False)
     null = vh[np.sum(s > 1e-9) :].conj().T
     hw = np.asarray(Bw @ null[:, 0]).ravel()
     hw /= np.linalg.norm(hw)

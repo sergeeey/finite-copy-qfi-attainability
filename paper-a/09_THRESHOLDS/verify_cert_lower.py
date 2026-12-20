@@ -88,7 +88,7 @@ def verify_file(path):
     ok = sym and pd and ip < 0 and slope > 0 and eps < eps0
     print(
         f"{c['job']}: <W,H(T)>*den*grid = {float(ip):.4e} (negative: {ip < 0}), M symmetric={sym}, M positive definite (exact)={pd}, order {k}/{Ms.shape[0]} | "
-        f"slope>0: {slope > 0} | not separable for every 0 <= eps < eps0 = {float(eps0):.8f} (exact rational eps0 = {eps0})"
+        f"slope>0: {slope > 0} | {'certified nonseparable for every 0 <= eps < eps0' if ok else 'UNCERTIFIED: affine root eps0'} = {eps0} (approx. {float(eps0):.15f})"
     )
     print(f"{c['job']}: LOWER CERTIFICATE {'VALID' if ok else 'INVALID'}", flush=True)
     return ok

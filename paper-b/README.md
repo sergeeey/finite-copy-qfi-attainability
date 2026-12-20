@@ -1,6 +1,6 @@
 # Finite-copy attainability and persistent obstructions in rank-deficient quantum multiparameter estimation
 
-Sergey Boyko. Preprint, version 1, doi:10.5281/zenodo.25312180. Start with `MANUSCRIPT.pdf`.
+Sergey Boyko. Preprint, version 2. Previous version: doi:10.5281/zenodo.25312180; all versions: doi:10.5281/zenodo.25312179. Start with `MANUSCRIPT.pdf`.
 
 Status: not peer-reviewed and not reviewed by a human expert. No claim of novelty or priority is made.
 
@@ -8,6 +8,7 @@ Status: not peer-reviewed and not reviewed by a human expert. No claim of novelt
 |---|---|
 | `MANUSCRIPT.tex`, `MANUSCRIPT.pdf` | manuscript with proofs (the `.tex` is the source) |
 | `CLAIMS.md` | claim registry, dependencies, who checked what, limitations |
+| `CHANGELOG.md` | changes between versions |
 | `QUESTIONS.md` | questions for a human reviewer, most consequential first |
 | `checks/` | exact-arithmetic scripts and their outputs |
 | `SHA256SUMS.txt` | SHA-256 of every other file |
@@ -41,9 +42,9 @@ its layout is documented in that record. The record's own verifier makes the sam
 ## Companion preprint
 
 The manuscript cites the companion preprint "Finite-copy attainability of the quantum Fisher information beyond qubit support:
-stationary directions and a full-rank converse" (doi:10.5281/zenodo.25312168) and states which results overlap.
+stationary directions and a full-rank converse" (revision 12; all versions: doi:10.5281/zenodo.25312167) and states which results overlap.
 
-## A correction made before this version
+## A correction made before version 1
 
 An earlier draft stated Theorem 2 with linear independence of the boundary kernels and reduced it to orthogonality by a change
 of basis of the support. That step is false for a non-unitary change of basis when two or more copies are used. Theorem 2 is now

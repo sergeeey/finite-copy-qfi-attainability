@@ -1,3 +1,3 @@
-r=4 lam=(3, 2, 1, 0) n=6: max |p_numeric - p_formula| = 4.44e-16
-r=4 lam=(4, 2, 1, 0) n=7: max |p_numeric - p_formula| = 2.78e-16
+r=4 lam=(3, 2, 1, 0) n=6: max |p_numeric - p_formula| = 5.55e-16
+r=4 lam=(4, 2, 1, 0) n=7: max |p_numeric - p_formula| = 4.44e-16
 DONE

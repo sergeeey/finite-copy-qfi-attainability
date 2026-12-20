@@ -13,7 +13,7 @@ it is **not** human expertise. No claim has been read by a human mathematician.
 | Theorem 3 | r ≤ 2 or p ≤ 2: attainable at all large n | Lemmas 3–7 | AI referee: ingredients hold | r = 2 and p ≤ 2 have close precedents |
 | Theorem 4 | r = p = 3: attainable at all large n | Theorem 2 with B empty; Lemmas 3, 4 | two routes (second: a separate note on singular pairs); AI referees: both hold | proved by hand |
 | Theorem 5 | obstruction invisible to restricted single-copy problems | Theorem 1 | exact script; AI referee: holds | exact check and hand proof |
-| Proposition 2 | same face, other cross block: one copy fails, finitely many succeed | Lemmas 1, 3, 7 (not Theorem 2) | exact script | exact check and hand proof |
+| Proposition 2 | same restricted range, different minimal face and cross block: one copy fails, all sufficiently many succeed | Lemmas 1, 3, 7 (not Theorem 2) | exact script | exact check and hand proof |
 | Theorem 6 | classification by (r, p) | Theorems 3, 4; two examples | exact scripts for (3,4), (4,3); AI referees: holds | proved by hand; existence for r ≥ 4 is obtained in the companion, r = 3 is unconditional here |
 | Appendix C | r = 2, rank B(λ) = 2 for all λ ≠ 0: n ≥ 1/t* − 1 suffices | spin coherent states | two AI referees; mechanism known | proved by hand |
 
@@ -91,7 +91,10 @@ the metadata draft is "cites" (DataCite: Cites), because the manuscript now cite
 ## Review status at release
 
 Released without review by a human expert, by the author's decision. The statements quoted from the companion preprint
-(doi:10.5281/zenodo.25312168) are checked only by AI; that preprint is not part of this archive. The single-copy criterion by commuting extensions of the SLDs (Suzuki–Yang–Hayashi, arXiv:1911.02790,
+(revision 12; all versions: doi:10.5281/zenodo.25312167) are checked only by AI; that preprint is not part of this archive. The single-copy criterion by commuting extensions of the SLDs (Suzuki–Yang–Hayashi, arXiv:1911.02790,
 Appendix B.1) was read on 2026-12-17: it is necessary and sufficient for a finite POVM with F^C = F^Q when F^Q is positive
 definite, so for models of the class it is the same property as Lemma 1 for n = 1 (equivalence by transitivity, not by a
 direct translation for complex supports; the translation is in arXiv:2609.35975, Theorem C.2, for real data).
+
+## Version 2 (2026-12-20)
+The D1 Gram criterion (Lemma 1) is unchanged. The appendix now proves the equivalence for common matrix limits and arbitrary effects; this is an AI-assisted proof expansion, not human review. Proposition 2 and Theorem 5 retain their own proofs; the comparison concerns the same restricted range, not the same face. No main theorem statement changes.

@@ -27,7 +27,7 @@
 \title[Finite-copy attainability in rank-deficient estimation]{Finite-copy attainability and persistent obstructions
 in rank-deficient quantum multiparameter estimation}
 \author{Sergey Boyko}
-\date{Preprint, version 1, 17 December 2026, doi:10.5281/zenodo.25312180. Not peer-reviewed; not reviewed by a human expert. Two references added 18 December 2026; no result changed.}
+\date{Preprint, version 2, 20 December 2026. Previous version: doi:10.5281/zenodo.25312180; all versions: doi:10.5281/zenodo.25312179. Not peer-reviewed; not reviewed by a human expert.}
 
 \begin{document}
 
@@ -44,7 +44,7 @@ problem is solvable only on the boundary of the separable cone are orthogonal to
 number of copies always suffices if $r\le2$, or if there are at most two parameters, or if $r=3$ and there are three
 parameters; in all other dimensions there are models for which no number of copies suffices. (4) There is a model
 ($r=4$, four parameters) in which every restricted single-copy problem is solvable and nevertheless no number of
-copies suffices; changing only its cross block gives a model in which one copy fails but finitely many succeed.
+copies suffices; a related model with the same restricted range but a different minimal face and cross block fails at one copy and succeeds at all sufficiently large copy numbers.
 The necessity of the first of the two conditions, and the existence of models attainable at no number of copies
 for $r\ge4$, are also obtained in a companion manuscript.
 \end{abstract}
@@ -125,7 +125,7 @@ exhaustive and no novelty is claimed.
 
 \subsection*{Companion manuscript}
 The manuscript \cite{CN} of the same project treats the same class of models. It is a preprint that has not been
-reviewed by a human expert; its numbering is that of its revision 10. The overlapping statements are not presented
+reviewed by a human expert; its numbering is that of its revision 12. The overlapping statements are not presented
 here as separate results.
 \begin{enumerate}[label=(\alph*)]
 \item The compression used in the necessity part of Theorem~\ref{thm:local} is \cite[Lemma 1]{CN}, and the necessity of
@@ -143,7 +143,8 @@ be smaller for particular spectra.
 \end{enumerate}
 In the other direction, \cite{CN} takes from the present paper the criterion (Lemma~\ref{lem:crit}, reproduced there
 with its proof), the rank-one splitting (Lemma~\ref{lem:split}), the case $r=2$ (Theorem~\ref{thm:small}) and the
-spin identity and threshold of Appendix~\ref{app:r2}. It does not
+spin identity and threshold of Appendix~\ref{app:r2}; it refers to Appendix~\ref{app:null} for the
+limit convention. It does not
 prove condition (ii) or the equivalence of Theorem~\ref{thm:local}, Theorems~\ref{thm:lg}, \ref{thm:33} and
 \ref{thm:obs}, or Proposition~\ref{prop:F}; where it uses them, it cites the present paper.
 Theorem~\ref{thm:33} settles, for $p=3$, the case that \cite[Corollary 8]{CN} does not decide by its own means; it is
@@ -157,13 +158,18 @@ $\tr Q=1$. The parameters are indexed by $i=1,\dots,p$, and the SLDs at $\theta=
 $L_i=\bigl(\begin{smallmatrix}0&A_i^\dagger\\A_i&0\end{smallmatrix}\bigr)$ with $A_i\in\C^{d\times r}$. The states form
 a $C^1$ family of constant rank $r$ near $\theta=0$ (such families exist for every choice of the $A_i$). Put
 $T_{ij}:=A_i^\dagger A_j$. The quantum Fisher matrix is $F^Q_{ij}=\operatorname{Re}\tr(QT_{ij})$, and $n$ copies have
-$nF^Q$.
+$nF^Q$. For real $\lambda$, $\lambda^{\mathsf T}F^Q\lambda=\tr(QB(\lambda)^\dagger B(\lambda))$, where
+$B(\lambda)=\sum_i\lambda_iA_i$. Since $Q\succ0$, $\ker F^Q$ is exactly the space of real directions with $B(\lambda)=0$.
+Fisher-matrix equality is defined also for singular $F^Q$; statements involving an inverse SLD covariance bound are
+understood for nonsingular $F^Q$ or on the identifiable real subspace $(\ker F^Q)^\perp$.
 
 \subsection*{Attainability} A measurement is a finite POVM on $\mathcal H^{\otimes n}$ independent of $\theta$. An
 outcome with positive probability at $\theta=0$ contributes $\nabla p\,\nabla p^{\mathsf T}/p$ to the classical Fisher
 matrix $F^C$; an outcome of zero probability contributes $0$. The model is \emph{attainable at $n$} if some finite
-POVM gives $F^C=nF^Q$. Appendix~\ref{app:null} shows that any convention that takes limit values for null outcomes
-gives the same class of attainable models.
+POVM gives $F^C=nF^Q$ (convention D1). Appendix~\ref{app:null} proves equivalence at the level of existence
+of a finite POVM: D1 attainability holds if and only if a fixed finite POVM has a Fisher-matrix limit equal to $nF^Q$,
+even along a common sequence approaching the reference point. The attaining D1 POVM has the full matrix limit.
+Independently chosen paths for different outcomes or matrix entries are not covered.
 
 \subsection*{Cone} $\mathcal S_n:=(\C^r)^{\otimes n}$ and
 $G_n:=\sum_{ij}\ket i\bra j\otimes\sum_{q=1}^nT_{ij}^{(q)}$, where $T^{(q)}$ acts on factor $q$. Further,
@@ -627,7 +633,24 @@ The cross block equals $\sum_{s\le5}\alpha_s(u_s\otimes g_s)g_6^{\mathsf T}$, so
 positivity test for block matrices sees nothing. Only the finer condition (ii) detects the obstruction.
 \end{remark}
 
-\subsection{The same face with another cross block} Let $e_1,\dots,e_6,f_1,f_2,f_3,h$ be orthonormal in $\C^{10}$, let
+\begin{remark}
+In fact one cannot obtain the next model's behaviour by holding the first model's restricted
+operator fixed and changing only its cross block to one compatible with its face.
+Write $C=[u_s\otimes g_s]_{s\le5}$, extending the $g_s$ by zero on $z$. The columns of $C$ are
+independent and the fixed restricted operator is $CC^\dagger$. A compatible cross block is
+$CD^\dagger$ with $D=[\beta_s g_s]_{s\le5}$, $\beta_s\in\R$.
+For a positive semidefinite completion with bottom block $H$, the generalized Schur complement yields
+$H\succeq DC^\dagger(CC^\dagger)^+CD^\dagger=DD^\dagger$ (the middle factor is the identity
+because $C$ has full column rank, with $+$ denoting the Moore--Penrose inverse).
+The whole block matrix is therefore the sum of the five product projectors with vectors
+$(u_s,\beta_s)\otimes g_s$ and $e_we_w^{\mathsf T}\otimes(H-DD^\dagger)$. It lies in $\SEP$ and
+is one-copy attainable by Lemma~\ref{lem:crit}. This observation concerns the fixed restricted
+operator of the first model, not arbitrary faces.
+\end{remark}
+
+\subsection{Same range, different face and cross block}
+
+Let $e_1,\dots,e_6,f_1,f_2,f_3,h$ be orthonormal in $\C^{10}$, let
 $\alpha'=(\alpha,-1)\in\R^6$, let $\Pi$ be the orthogonal projector of $\spn\{e_s\}$ onto $\alpha'^\perp$, and let
 $\gamma=(10,0,0,0,0,0)$. Define $A_i$ $(i=1,2,3)$ as above with the sum over $s\le6$, and
 \[
@@ -644,7 +667,9 @@ $T_{ij}=\sum_{s\le6}(u_s)_i(u_s)_jg_sg_s^{\mathsf T}$,
 $T_{iw}=\sum_s(u_s)_i\gamma_sg_sg_s^{\mathsf T}$ and $T_{ww}=\sum_s\gamma_s^2g_sg_s^{\mathsf T}-vv^{\mathsf T}+I$, where
 $v=\sum_s\alpha'_s\gamma_sg_s/|\alpha'|$; here $|v|^2=44100/23942\in(1,2)$. The closed pair is found as before, now with six vectors on each side. Now
 $G_{UU}=\sum_{s\le6}P_s$, the face is generated by all six atoms, and the cross block
-$\sum_s\gamma_su_s\otimes g_sg_s^{\mathsf T}$ lies in $\Cr(F)$: (i), (ii) hold.
+$\sum_s\gamma_su_s\otimes g_sg_s^{\mathsf T}$ lies in $\Cr(F)$: (i), (ii) hold. The two models share the
+restricted range $\mathcal V$, but not the restricted operator or its minimal face: the first has five generating
+atoms and the second six. The $T_{ww}$ block and the construction of the kernel space also change.
 
 \emph{One copy fails.} Let $G_1=\sum\lambda\lambda^{\mathsf T}\otimes xx^\dagger$ with $\lambda=(l,\mu)$. The atoms with
 $l\ne0$ have $l\otimes x$ in $\mathcal V$; normalise them to $l=u_s$, $x=c\,g_s$. Independence of the $P_s$ gives
@@ -751,23 +776,60 @@ in general is open. The second condition can fail while every restricted single-
 
 \emph{Human role.} The author, Sergey Boyko, directed the research, decided what to check and what to claim, relayed material between AI assistants, and made the decisions on authorship, licence, the joint release of this preprint with \cite{CN} and release without expert review. The author does not claim to have independently proved the theorems or personally verified the mathematical derivations or the code. No human expert has reviewed this manuscript.
 
+\emph{Version 2.} The corrections were proposed after a further check by a chat-based AI assistant working separately from the drafting sessions; the author relayed its report and proposed files, and the drafting system compared them with version~1. The comparison of the two four-parameter models and the abstract were corrected (the two restricted operators have different minimal faces; checked by exact ranks of the five and six projectors), the appendix on null outcomes now covers effects of arbitrary rank (re-read, not machine-checked), and the convention for singular $F^Q$ was added. No theorem statement changed. No human expert has reviewed these changes.
+
 \emph{Responsibility.} The author, as depositor, is responsible for the content, including any errors. AI checks do not replace independent human review.
 
 \appendix
 
 \section{Null-outcome conventions}\label{app:null}
 
-For a constant-rank $C^1$ family the $n$-copy SLDs $L_i(\theta)$ with vanishing kernel block are continuous, so
-$N_{ij}(\theta)=\operatorname{Re}\tr(\rho_nL_iEL_j)$ is continuous. (The kernel block of an SLD does not enter
-$\rho_nL_i$, so this choice does not affect $N$ or the proof of Lemma~\ref{lem:crit}.) An outcome with $p=0$ in a
-neighbourhood of the point has $N=0$ there and contributes nothing under either convention. Wherever $p>0$,
-$F_E=\nabla p\nabla p^{\mathsf T}/p$ has rank at most one and $F_E\preceq N$. So every limit point $\bar F$ (the net is
-bounded) of a null outcome satisfies $\bar F\preceq N(0)$ and has rank at most one. If a POVM attains $nF^Q$ when null
-outcomes contribute $0$, then $N(0)=0$ on null outcomes, hence $\bar F=0$ and the same POVM attains it under the limit
-convention. Conversely, if it attains $nF^Q$ with limit values, then $N(0)=\bar F=\mu\mu^{\mathsf T}$, so
-$E^{1/2}L_i\rho_n^{1/2}=\mu_iY$ and $E^{1/2}\rho_n^{1/2}=0$. For a rank-one effect this says that
-$(\mathcal Lu_1)_i=\mu_iw$ with one vector $w\in\mathcal S_n$, so in the proof of Lemma~\ref{lem:crit} the null
-outcomes contribute terms $\mu\mu^{\mathsf T}\otimes ww^\dagger$ to $G_n$, which lie in $\SEP$.
+Here we use the D1 Fisher matrix $F^C(\theta)$ at every nearby point, for a fixed finite POVM. At positive
+probability let $F_E(\theta)=\nabla p\nabla p^{\mathsf T}/p$; at zero probability set $F_E(\theta)=0$.
+A differentiable nonnegative probability has zero gradient at a zero. For a constant-rank $C^1$ family the
+canonical $n$-copy SLDs $L_i^{(n)}(\theta)$ with vanishing kernel--kernel block are continuous: the positive
+eigenvalues of $\rho_n$ are locally bounded away from zero, and the inverse of the SLD superoperator
+$X\mapsto(\rho_n X+X\rho_n)/2$ on the orthogonal complement of its kernel, extended by zero on its kernel,
+is continuous (its rank is constant). Thus
+\[
+N^E_{ij}(\theta)=\operatorname{Re}\tr(\rho_n L_i^{(n)} E L_j^{(n)})
+\]
+is continuous, and the real Gram inequality gives $0\preceq F_E(\theta)\preceq N^E(\theta)$ and
+$\operatorname{rank} F_E(\theta)\le1$ at every nearby point. Moreover $\sum_E N^E(0)=nF^Q$.
+
+Suppose first that the POVM attains under D1. The positive semidefinite differences
+$N^E(0)-F_E(0)$ sum to zero, so $N^E(0)=0$ for each null outcome. The upper bound and continuity
+give $F_E(\theta)\to0$ for these outcomes. Positive outcomes are continuous at the point;
+hence the same POVM has $F^C(\theta)\to nF^Q$ as a full matrix limit.
+
+Conversely, suppose a fixed finite POVM has $F^C(\theta_k)\to nF^Q$ on a sequence
+$\theta_k\to0$, $\theta_k\ne0$. Because the individual outcome matrices are bounded and the POVM is finite,
+pass to a common subsequence on which every $F_E(\theta_k)$ converges to $\bar F_E$.
+Then $0\preceq\bar F_E\preceq N^E(0)$, $\operatorname{rank}\bar F_E\le1$, and
+$\sum_E\bar F_E=nF^Q=\sum_E N^E(0)$. Every difference is positive semidefinite,
+so $\bar F_E=N^E(0)$ for each $E$. At positive outcomes this is exactly the D1
+equality case of Lemma~\ref{lem:crit}, with the same real product-vector contributions to $G_n$.
+
+For a null outcome put $X_i=E^{1/2}L_i^{(n)}\rho_n^{1/2}$ at the reference point. Its real Gram matrix
+is $N^E(0)=\mu\mu^{\mathsf T}$ for some real $\mu$ (possibly zero); hence $X_i=\mu_iY$
+for one matrix $Y$ with $YP=Y$. Indeed a nonzero real Gram matrix of rank one makes the $X_i$
+collinear over $\R$; take $Y$ of unit real Hilbert--Schmidt norm, or $Y=0$ when all $X_i=0$.
+Also $E^{1/2}\rho_n^{1/2}=0$. For an arbitrary positive effect, choose any orthonormal basis
+$\{e_k\}$ of $\mathcal H^{\otimes n}$ and put $u_k=E^{1/2}e_k$, so
+$E=\sum_k u_ku_k^\dagger$. Taking adjoints and inverting $\rho_n^{1/2}$ on $\mathcal S_n$ gives
+\[
+ (\mathcal L u_{k,1})_i=PL_i^{(n)}u_k=\mu_i w_k,
+ \qquad w_k=(Q^{\otimes n})^{-1/2}Y^\dagger e_k\in\mathcal S_n.
+\]
+No refinement of the Fisher-matrix limit is assumed. Together with the positive outcomes,
+these rank-one contributions of the effects satisfy $\sum_{E,k}u_{k,1}u_{k,1}^\dagger=I_{\mathcal K_1}$.
+Consequently
+$G_n=\sum_{E,k}(\mathcal L u_{k,1})(\mathcal L u_{k,1})^\dagger\in\SEP$:
+the null terms are $\mu\mu^{\mathsf T}\otimes w_kw_k^\dagger$. Lemma~\ref{lem:crit}
+now constructs a (possibly different) D1-attaining POVM.
+This proves equivalence of attainability for D1, a full matrix limit, and a common subsequential
+matrix limit under the stated hypotheses. It does not assign values by selecting different limit paths for different
+outcomes or matrix entries. The equivalence need not hold if rank changes in a neighbourhood.
 
 \section{Reproducible checks}\label{app:checks}
 
@@ -810,7 +872,7 @@ extensions \cite{NOP}; the constant is not a new phenomenon. The same number is 
 
 \begin{thebibliography}{99}\small
 \bibitem{CN} S. Boyko, \emph{Finite-copy attainability of the quantum Fisher information beyond
-qubit support: stationary directions and a full-rank converse}, companion preprint, revision 10 (2026), doi:10.5281/zenodo.25312168, not
+qubit support: stationary directions and a full-rank converse}, companion preprint, revision 12 (2026), doi:10.5281/zenodo.25312167 (all versions), not
 reviewed by a human expert.
 \bibitem{BC} S. L. Braunstein and C. M. Caves, Phys. Rev. Lett. \textbf{72}, 3439 (1994).
 \bibitem{YPZJ} J. Yang, S. Pang, Y. Zhou and A. N. Jordan, Phys. Rev. A \textbf{100}, 032104 (2019); arXiv:1806.07337.

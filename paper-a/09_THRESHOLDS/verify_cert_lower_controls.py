@@ -35,7 +35,7 @@ def main():
         eps0 = T0 / (18 * n)
         print(
             f"{job}: lower certified eps={float(eps_lo):.6f}, upper certified eps={float(eps_up):.6f}; <W,H(T)> at lower={float(f_lo):.3e} (<0: {f_lo < 0}), "
-            f"at upper={float(f_up):.3e} (>=0 required: {f_up >= 0}); witness stops certifying at eps0={float(eps0):.6f} (in ({float(eps_lo):.6f}, {float(eps_up):.6f}] : {eps_lo < eps0 <= eps_up})"
+            f"at upper={float(f_up):.3e} (>=0 required: {f_up >= 0}); witness stops certifying at eps0={eps0} (approx. {float(eps0):.15f}) (in ({float(eps_lo):.6f}, {float(eps_up):.6f}] : {eps_lo < eps0 <= eps_up})"
         )
 
 
