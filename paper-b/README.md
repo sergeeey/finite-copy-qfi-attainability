@@ -52,7 +52,7 @@ stated with orthogonality, condition (O). Theorems 1 and 3 to 6 do not depend on
 
 ## Human contribution and AI disclosure
 
-Tools: Claude (Anthropic language models), used through Claude Code in interactive sessions, and ChatGPT (OpenAI), used as a separate chat-based assistant. The author relayed material between the tools. The distribution of specific mathematical results between the tools is not recorded, and no result of this manuscript is attributed here to either of them.
+Tools: Claude (Anthropic language models), used through Claude Code in interactive sessions, and ChatGPT (OpenAI), used as a separate chat-based assistant. The author relayed material between the tools. The distribution of specific mathematical results between the tools is not recorded, and no result of this manuscript is attributed here to Claude or to ChatGPT. The text records one item as coming from a chat-based AI assistant that it does not identify: the check that led to the corrections of version 2.
 
 Purpose and parts: the problem formulation, the derivations and proofs, the computer code, the exact certificates, the checks, the comparison with the literature and the text of this manuscript and of the archive were produced by the AI systems.
 

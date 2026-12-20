@@ -2,6 +2,7 @@
 
 Numbering follows `MANUSCRIPT.pdf`. "AI referee" = a separate model instance given the files and asked to break them;
 it is **not** human expertise. No claim has been read by a human mathematician.
+"Proved by hand" = a written proof produced by the AI drafting system without code; no human has checked it.
 
 | Claim | Statement | Depends on | Checks | Status |
 |---|---|---|---|---|
@@ -12,8 +13,8 @@ it is **not** human expertise. No claim has been read by a human mathematician.
 | Theorem 2 | local conditions suffice under (T1), (O) | Lemmas 2, 3; Theorem 1; BSS, Chiribella identity | final blind AI referee: holds, given [BSS, Theorem 2.5]; no numerical global test | proved by hand |
 | Theorem 3 | r ≤ 2 or p ≤ 2: attainable at all large n | Lemmas 3–7 | AI referee: ingredients hold | r = 2 and p ≤ 2 have close precedents |
 | Theorem 4 | r = p = 3: attainable at all large n | Theorem 2 with B empty; Lemmas 3, 4 | two routes (second: a separate note on singular pairs); AI referees: both hold | proved by hand |
-| Theorem 5 | obstruction invisible to restricted single-copy problems | Theorem 1 | exact script; AI referee: holds | exact check and hand proof |
-| Proposition 2 | same restricted range, different minimal face and cross block: one copy fails, all sufficiently many succeed | Lemmas 1, 3, 7 (not Theorem 2) | exact script | exact check and hand proof |
+| Theorem 5 | obstruction invisible to restricted single-copy problems | Theorem 1 | exact script; AI referee: holds | exact check; proved by hand |
+| Proposition 2 | same restricted range, different minimal face and cross block: one copy fails, all sufficiently many succeed | Lemmas 1, 3, 7 (not Theorem 2) | exact script | exact check; proved by hand |
 | Theorem 6 | classification by (r, p) | Theorems 3, 4; two examples | exact scripts for (3,4), (4,3); AI referees: holds | proved by hand; existence for r ≥ 4 is obtained in the companion, r = 3 is unconditional here |
 | Appendix C | r = 2, rank B(λ) = 2 for all λ ≠ 0: n ≥ 1/t* − 1 suffices | spin coherent states | two AI referees; mechanism known | proved by hand |
 

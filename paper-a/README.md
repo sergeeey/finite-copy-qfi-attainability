@@ -60,7 +60,7 @@ The proofs themselves are not machine-checked.
 
 ## Human contribution and AI disclosure
 
-Tools: Claude (Anthropic language models), used through Claude Code in interactive sessions, and ChatGPT (OpenAI), used as a separate chat-based assistant. The author relayed material between the tools. The distribution of specific mathematical results between the tools is not recorded, and no result of this manuscript is attributed here to either of them.
+Tools: Claude (Anthropic language models), used through Claude Code in interactive sessions, and ChatGPT (OpenAI), used as a separate chat-based assistant. The author relayed material between the tools. The distribution of specific mathematical results between the tools is not recorded, and no result of this manuscript is attributed here to Claude or to ChatGPT. The text records two items as coming from a chat-based AI assistant that it does not identify: the second proof of Lemma 6 (Section 6A), and the check that led to the corrections of revision 12 (Section 9).
 
 Purpose and parts: the problem formulation, the derivations and proofs, the computer code, the exact certificates, the checks, the comparison with the literature and the text of this manuscript and of the archive were produced by the AI systems.
 

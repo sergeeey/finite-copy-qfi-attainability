@@ -11,6 +11,8 @@
 - Two verifier docstrings no longer claim independence of the model construction; two r = 4 checks use the economical SVD and their saved outputs were regenerated (only round-off figures differ); `verify_cert_lower.py` prints whether the cutoff is certified, and its two output files were regenerated; `verify_cert_lower_controls.py` prints the affine roots as fractions.
 - The reference to the companion preprint points to its version 2; Section 2 cites its null-outcome appendix.
 - `08_TILES_SELF_CONTAINED_PACKAGE/MATH.md`: the sentence that left open whether the union of the sets C_n is all of S now cites Theorems 4 and 6 of the companion preprint.
+- The AI-use disclosure (Section 9 and README) states the two items that the text records as coming from a chat-based AI assistant.
+- Section 6A said that every step of the second proof of Lemma 6 had been checked by hand and numerically; it now says that the drafting system re-derived the steps without code and that the script checks two ingredients.
 - No theorem statement and no certificate data changed. No human expert review.
 
 ## Revision 11 (2026-12-20)
